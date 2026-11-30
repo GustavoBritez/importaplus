@@ -217,6 +217,11 @@ partial class FrmPanelAdmin
     private AdminImportaPlus.GUI.AppleButton btnGuardarSupa = null!;
     private AdminImportaPlus.GUI.AppleButton btnEmpujarNube = null!;
     private System.Windows.Forms.Label lblResultadoSupa = null!;
+    private System.Windows.Forms.Label lblWaTag = null!;
+    private System.Windows.Forms.Label lblWaTit = null!;
+    private System.Windows.Forms.TextBox txtWhatsappTrabajo = null!;
+    private AdminImportaPlus.GUI.AppleButton btnGuardarWhatsappTrabajo = null!;
+    private System.Windows.Forms.Label lblResultadoWhatsapp = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -435,6 +440,11 @@ partial class FrmPanelAdmin
         this.lblSupaUrl = new System.Windows.Forms.Label();
         this.lblSpTit = new System.Windows.Forms.Label();
         this.lblSpTag = new System.Windows.Forms.Label();
+        this.lblWaTag = new System.Windows.Forms.Label();
+        this.lblWaTit = new System.Windows.Forms.Label();
+        this.txtWhatsappTrabajo = new System.Windows.Forms.TextBox();
+        this.btnGuardarWhatsappTrabajo = new AdminImportaPlus.GUI.AppleButton();
+        this.lblResultadoWhatsapp = new System.Windows.Forms.Label();
 
         this.pnlTopBar = new System.Windows.Forms.Panel();
         this.btnCerrarSesion = new AdminImportaPlus.GUI.AppleButton();
@@ -1671,6 +1681,11 @@ partial class FrmPanelAdmin
         this.btnEjecutarRestore.Size = new System.Drawing.Size(435, 44);
         this.btnEjecutarRestore.Text = "2. Cargar Base Actual (RestoreBackup)";
 
+        this.pnlSupaCard.Controls.Add(this.lblResultadoWhatsapp);
+        this.pnlSupaCard.Controls.Add(this.btnGuardarWhatsappTrabajo);
+        this.pnlSupaCard.Controls.Add(this.txtWhatsappTrabajo);
+        this.pnlSupaCard.Controls.Add(this.lblWaTit);
+        this.pnlSupaCard.Controls.Add(this.lblWaTag);
         this.pnlSupaCard.Controls.Add(this.lblResultadoSupa);
         this.pnlSupaCard.Controls.Add(this.btnEmpujarNube);
         this.pnlSupaCard.Controls.Add(this.btnGuardarSupa);
@@ -1683,6 +1698,7 @@ partial class FrmPanelAdmin
         this.pnlSupaCard.Controls.Add(this.lblSpTit);
         this.pnlSupaCard.Controls.Add(this.lblSpTag);
         this.pnlSupaCard.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.pnlSupaCard.AutoScroll = true;
 
         this.lblSpTag.AutoSize = true; this.lblSpTag.Font = new System.Drawing.Font("Segoe UI Semibold", 8F);
         this.lblSpTag.ForeColor = System.Drawing.Color.FromArgb(83, 6, 24);
@@ -1717,9 +1733,30 @@ partial class FrmPanelAdmin
         this.btnEmpujarNube.Size = new System.Drawing.Size(435, 38);
         this.btnEmpujarNube.Text = "Sincronizar Datos hacia Supabase";
 
-        this.lblResultadoSupa.Location = new System.Drawing.Point(20, 382);
-        this.lblResultadoSupa.Size = new System.Drawing.Size(435, 130);
+        this.lblResultadoSupa.Location = new System.Drawing.Point(20, 376);
+        this.lblResultadoSupa.Size = new System.Drawing.Size(435, 48);
         this.lblResultadoSupa.Text = "Verificando estado de credenciales Supabase...";
+
+        this.lblWaTag.AutoSize = true; this.lblWaTag.Font = new System.Drawing.Font("Segoe UI Semibold", 8F);
+        this.lblWaTag.ForeColor = System.Drawing.Color.FromArgb(83, 6, 24);
+        this.lblWaTag.Location = new System.Drawing.Point(20, 434); this.lblWaTag.Text = "CONFIGURACIÓN SITIO WEB";
+        this.lblWaTit.AutoSize = true; this.lblWaTit.Font = new System.Drawing.Font("Segoe UI Semibold", 11F);
+        this.lblWaTit.Location = new System.Drawing.Point(18, 452); this.lblWaTit.Text = "WhatsApp 'Trabaja con Nosotros':";
+        this.txtWhatsappTrabajo.Location = new System.Drawing.Point(20, 480); this.txtWhatsappTrabajo.Size = new System.Drawing.Size(250, 23);
+        this.txtWhatsappTrabajo.Text = "+5491143218800";
+
+        this.btnGuardarWhatsappTrabajo.BackColor = System.Drawing.Color.FromArgb(83, 6, 24);
+        this.btnGuardarWhatsappTrabajo.CornerRadius = 10;
+        this.btnGuardarWhatsappTrabajo.ForeColor = System.Drawing.Color.White;
+        this.btnGuardarWhatsappTrabajo.Location = new System.Drawing.Point(280, 476);
+        this.btnGuardarWhatsappTrabajo.Name = "btnGuardarWhatsappTrabajo";
+        this.btnGuardarWhatsappTrabajo.Size = new System.Drawing.Size(175, 32);
+        this.btnGuardarWhatsappTrabajo.Text = "Guardar WhatsApp";
+
+        this.lblResultadoWhatsapp.Location = new System.Drawing.Point(20, 516);
+        this.lblResultadoWhatsapp.Size = new System.Drawing.Size(435, 36);
+        this.lblResultadoWhatsapp.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        this.lblResultadoWhatsapp.Text = "Cargando configuración de WhatsApp...";
 
         // ====================================================================
         // FORM PRINCIPAL

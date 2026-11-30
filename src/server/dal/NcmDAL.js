@@ -48,10 +48,14 @@ export class NcmDAL {
     for (const r of supaRows) {
       if (!r.codigo_ncm) continue;
       const tipoBien = (r.tipo_bien || 'GENERAL').toUpperCase();
-      map.set(r.codigo_ncm.trim(), {
-        codigo_ncm: r.codigo_ncm.trim(),
+      const codigo = r.codigo_ncm.trim();
+      const base = map.get(codigo);
+      map.set(codigo, {
+        codigo_ncm: codigo,
         descripcion: r.descripcion || '',
-        categoria: 'Catálogo Oficial Supabase',
+        // Nunca exponer el origen técnico (Supabase/Excel) al usuario final:
+        // se conserva la categoría del nomenclador o se deriva de la descripción en PosicionArancelariaBE.
+        categoria: base?.categoria || '',
         tipo_bien: tipoBien,
         aec: Number(r.aec) || 0,
         iva_alicuota: Number(r.iva_alicuota) > 0

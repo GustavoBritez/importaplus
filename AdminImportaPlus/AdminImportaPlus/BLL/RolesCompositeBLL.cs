@@ -70,7 +70,8 @@ public sealed class RolesCompositeBLL
         (Guid.Parse("10000002-0000-0000-0000-000000000027"), "btnCrearBackup", "RestoreBackup · Generar Backup"),
         (Guid.Parse("10000002-0000-0000-0000-000000000028"), "btnEjecutarRestore", "RestoreBackup · Cargar Base Actual"),
         (Guid.Parse("10000002-0000-0000-0000-000000000029"), "btnGuardarSupa", "Supabase · Guardar y Probar Conexión"),
-        (Guid.Parse("10000002-0000-0000-0000-000000000030"), "btnEmpujarNube", "Supabase · Sincronizar Datos")
+        (Guid.Parse("10000002-0000-0000-0000-000000000030"), "btnEmpujarNube", "Supabase · Sincronizar Datos"),
+        (Guid.Parse("10000002-0000-0000-0000-000000000032"), "btnGuardarWhatsappTrabajo", "Configuración · Guardar WhatsApp Trabaja con Nosotros")
     };
 
     private static readonly HashSet<string> CodigosBotonesGestionados = new(
@@ -150,6 +151,14 @@ public sealed class RolesCompositeBLL
         if (permMaps != null && famPuertos != null && !famPuertos.HijosIds.Contains(permMaps.Id))
         {
             famPuertos.HijosIds.Add(permMaps.Id);
+            cambio = true;
+        }
+
+        var permWa = store.Permisos.FirstOrDefault(p => string.Equals(p.Codigo, "btnGuardarWhatsappTrabajo", StringComparison.OrdinalIgnoreCase));
+        var famConfig = store.Familias.FirstOrDefault(f => string.Equals(f.Codigo, "FAM_BOTONES_DV_BACKUP_NUBE", StringComparison.OrdinalIgnoreCase));
+        if (permWa != null && famConfig != null && !famConfig.HijosIds.Contains(permWa.Id))
+        {
+            famConfig.HijosIds.Add(permWa.Id);
             cambio = true;
         }
 
@@ -302,7 +311,8 @@ public sealed class RolesCompositeBLL
                 IdBtn("btnCrearBackup"),
                 IdBtn("btnEjecutarRestore"),
                 IdBtn("btnGuardarSupa"),
-                IdBtn("btnEmpujarNube")
+                IdBtn("btnEmpujarNube"),
+                IdBtn("btnGuardarWhatsappTrabajo")
             }
         };
 

@@ -389,6 +389,19 @@ public partial class FrmPanelAdmin : Form
                 : TemaImportaPlus.BrandPrimary;
             MessageBox.Show(guardado.Detalle, "Sincronización Supabase", MessageBoxButtons.OK, guardado.Ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         };
+        btnGuardarWhatsappTrabajo.Click += async (_, _) =>
+        {
+            string num = txtWhatsappTrabajo.Text.Trim();
+            var res = await _gestor.GuardarWhatsappTrabajaConNosotrosAsync(num);
+            lblResultadoWhatsapp.Text = res.Mensaje;
+            lblResultadoWhatsapp.ForeColor = res.Ok ? TemaImportaPlus.EmeraldGreen : TemaImportaPlus.BrandPrimary;
+            MessageBox.Show(res.Mensaje, "WhatsApp Trabaja con Nosotros", MessageBoxButtons.OK, res.Ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            if (res.Ok)
+            {
+                lblResultadoWhatsapp.Text = $"✔ Número actual en web: {num}";
+                lblResultadoWhatsapp.ForeColor = TemaImportaPlus.EmeraldGreen;
+            }
+        };
 
         Shown += async (_, _) =>
         {
@@ -441,7 +454,8 @@ public partial class FrmPanelAdmin : Form
         ["btnCrearBackup"] = btnCrearBackup,
         ["btnEjecutarRestore"] = btnEjecutarRestore,
         ["btnGuardarSupa"] = btnGuardarSupa,
-        ["btnEmpujarNube"] = btnEmpujarNube
+        ["btnEmpujarNube"] = btnEmpujarNube,
+        ["btnGuardarWhatsappTrabajo"] = btnGuardarWhatsappTrabajo
     };
 
     private void AplicarPermisosUI()
@@ -464,6 +478,9 @@ public partial class FrmPanelAdmin : Form
 
         btnExaminarBk.Visible = btnEjecutarRestore.Visible;
         btnExaminarBk.Enabled = btnEjecutarRestore.Enabled;
+
+        txtWhatsappTrabajo.Enabled = btnGuardarWhatsappTrabajo.Enabled;
+        txtWhatsappTrabajo.ReadOnly = !btnGuardarWhatsappTrabajo.Enabled;
 
         // Si el usuario estaba en modo edición de usuario, respetar el bloqueo temporal de botones laterales
         if (!string.IsNullOrEmpty(_usuModoActual))
@@ -632,6 +649,24 @@ public partial class FrmPanelAdmin : Form
                 lblPreviewBackup.Text = insp.Resumen;
             }
         }
+
+        try
+        {
+            string? waActual = await _gestor.Dal.ObtenerWhatsappTrabajaConNosotrosAsync();
+            if (!string.IsNullOrWhiteSpace(waActual))
+            {
+                txtWhatsappTrabajo.Text = waActual;
+                lblResultadoWhatsapp.Text = $"✔ Número actual en web: {waActual}";
+                lblResultadoWhatsapp.ForeColor = TemaImportaPlus.EmeraldGreen;
+            }
+            else
+            {
+                txtWhatsappTrabajo.Text = "+5491143218800";
+                lblResultadoWhatsapp.Text = "Número por defecto: +54 9 11 4321-8800";
+                lblResultadoWhatsapp.ForeColor = Color.FromArgb(107, 114, 128);
+            }
+        }
+        catch { }
 
         AplicarPermisosUI();
 

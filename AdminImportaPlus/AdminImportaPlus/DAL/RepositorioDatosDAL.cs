@@ -21,7 +21,7 @@ namespace AdminImportaPlus.DAL;
 /// Capa DAL (.NET 9): Persistencia Dual sobre Supabase PostgreSQL + Supabase Storage (HTTPS REST API)
 /// con validación estricta de Secret Key (sb_secret_ / service_role), borrado real en nube y espejo Web sincronizado.
 /// </summary>
-public sealed class RepositorioDatosDAL
+public sealed partial class RepositorioDatosDAL
 {
     private const string DpapiPrefix = "dpapi:";
     private const string ClaveParametroDespachantes = "CATALOGO_DESPACHANTES_JSON";

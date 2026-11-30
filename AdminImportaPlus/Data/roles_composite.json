@@ -186,6 +186,12 @@
       "Codigo": "btnActualizarLinkMapsPto",
       "Nombre": "Puertos · Actualizar Link Google Maps",
       "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000032",
+      "Codigo": "btnGuardarWhatsappTrabajo",
+      "Nombre": "Configuración · Guardar WhatsApp Trabaja con Nosotros",
+      "NombreFormulario": "FrmPanelAdmin"
     }
   ],
   "Familias": [
@@ -252,7 +258,8 @@
         "10000002-0000-0000-0000-000000000027",
         "10000002-0000-0000-0000-000000000028",
         "10000002-0000-0000-0000-000000000029",
-        "10000002-0000-0000-0000-000000000030"
+        "10000002-0000-0000-0000-000000000030",
+        "10000002-0000-0000-0000-000000000032"
       ]
     }
   ],

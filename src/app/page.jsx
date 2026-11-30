@@ -152,6 +152,7 @@ export default function ImportaPlusApp() {
   const [puertosCatalogo, setPuertosCatalogo] = useState([]);
   const [forwarders, setForwarders] = useState([]);
   const [despachantes, setDespachantes] = useState([]);
+  const [whatsappTrabajaConNosotros, setWhatsappTrabajaConNosotros] = useState("");
   const [mailCopiadoId, setMailCopiadoId] = useState(null);
   const mapInstanceRef = useRef(null);
 
@@ -218,6 +219,7 @@ export default function ImportaPlusApp() {
         if (Array.isArray(data.despachantes)) setDespachantes(data.despachantes);
         if (Array.isArray(data.puertos)) setPuertosCatalogo(data.puertos);
         if (Array.isArray(data.paises)) setPaisesCatalogo(data.paises);
+        if (data.contacto?.whatsappTrabajaConNosotros) setWhatsappTrabajaConNosotros(data.contacto.whatsappTrabajaConNosotros);
       } catch (err) {
         console.warn("Error al cargar catálogos:", err);
       }
@@ -416,8 +418,8 @@ export default function ImportaPlusApp() {
 
   const abrirWhatsappTrabajaConNosotros = () => {
     setMenuHamburguesaAbierto(false);
-    const rawWa = forwarders[0]?.whatsapp || "+5491143218800";
-    const digits = limpiarNumeroWhatsapp(rawWa) || "5491143218800";
+    // Número configurable desde AdminImportaPlus (parametros_sistema.WhatsappTrabajaConNosotros)
+    const digits = limpiarNumeroWhatsapp(whatsappTrabajaConNosotros) || "5491143218800";
     const msg = encodeURIComponent(dicc.waMensajeTrabaja || "Hola IMPORTA+, me contacto porque quiero trabajar con ustedes.");
     window.open(`https://wa.me/${digits}?text=${msg}`, "_blank", "noopener,noreferrer");
   };

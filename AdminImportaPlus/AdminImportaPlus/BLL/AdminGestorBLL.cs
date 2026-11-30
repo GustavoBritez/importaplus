@@ -791,4 +791,12 @@ public sealed class AdminGestorBLL
 
         return (guardado.Ok, $"RestoreBackup completado exitosamente: la base de datos actual fue cargada y sus Dígitos Verificadores fueron sincronizados.\n{guardado.Detalle}");
     }
+
+    public async Task<(bool Ok, string Mensaje)> GuardarWhatsappTrabajaConNosotrosAsync(string nuevoNumero)
+    {
+        var perm = VerificarPermisoBoton("btnGuardarWhatsappTrabajo");
+        if (!perm.Permitido) return (false, perm.Mensaje);
+
+        return await Dal.GuardarWhatsappTrabajaConNosotrosAsync(nuevoNumero);
+    }
 }

@@ -346,7 +346,8 @@ INSERT INTO public.parametros_sistema (clave, valor, descripcion) VALUES
 ('PercepcionGananciasNoCatPct', '11.00', 'Percepción Ganancias Consumo Particular / No categorizado (%)'),
 ('ArancelSimFijoUSD', '28.00', 'Arancel fijo Sistema Informático Malvina (USD)'),
 ('DigitalizacionFijaUSD', '10.00', 'Tasa fija de Digitalización Documental (USD)'),
-('CotizacionOficialBNA', '1420.50', 'Tipo de cambio oficial vendedor BNA de referencia (ARS/USD)')
+('CotizacionOficialBNA', '1420.50', 'Tipo de cambio oficial vendedor BNA de referencia (ARS/USD)'),
+('WhatsappTrabajaConNosotros', '+5491143218800', 'Número de WhatsApp oficial para contacto Trabaja con nosotros')
 ON CONFLICT (clave) DO UPDATE
 SET valor = EXCLUDED.valor, descripcion = EXCLUDED.descripcion, updated_at = NOW();
 
@@ -639,14 +640,342 @@ INSERT INTO public.ncm_catalogo (codigo_ncm, descripcion, tipo_bien, aec, iva_al
 ON CONFLICT (codigo_ncm) DO UPDATE SET descripcion = EXCLUDED.descripcion, tipo_bien = EXCLUDED.tipo_bien, aec = EXCLUDED.aec, iva_alicuota = EXCLUDED.iva_alicuota, anexo_excepcion = EXCLUDED.anexo_excepcion, arancel_excepcion = EXCLUDED.arancel_excepcion, condicion_excepcion = EXCLUDED.condicion_excepcion, updated_at = NOW();
 
 
-INSERT INTO public.admin_usuarios (id, username, password_hash, activo)
+INSERT INTO public.admin_usuarios (id, username, password_hash, activo, dni, nombre, apellido, bloqueado, perfil_id)
 VALUES (
     '99999999-9999-9999-9999-999999999999',
     'Admin',
     '$2a$11$2JNMl4BJq3luXja8OugiIOywkepWfFi9sX6lccOFiayFaljaei5fS',
-    TRUE
+    TRUE,
+    11111111,
+    'Administrador',
+    'General',
+    FALSE,
+    '30000002-0000-0000-0000-000000000001'
 )
-ON CONFLICT (username) DO NOTHING;
+ON CONFLICT (username) DO UPDATE
+SET perfil_id = EXCLUDED.perfil_id, activo = TRUE, bloqueado = FALSE;
+
+INSERT INTO public.admin_seguridad_rbac (clave, payload, updated_at)
+VALUES ('ROLES_STORE_V2', '﻿{
+  "SchemaVersion": 2,
+  "Permisos": [
+    {
+      "Id": "10000002-0000-0000-0000-000000000001",
+      "Codigo": "btnNavForwarders",
+      "Nombre": "Menú · Forwarders",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000002",
+      "Codigo": "btnNavDespachantes",
+      "Nombre": "Menú · Despachantes de Aduana",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000003",
+      "Codigo": "btnNavPuertos",
+      "Nombre": "Menú · Puertos y Aduanas",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000004",
+      "Codigo": "btnNavUsuarios",
+      "Nombre": "Menú · Gestión de Usuarios",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000005",
+      "Codigo": "btnNavRoles",
+      "Nombre": "Menú · Gestión de Perfiles",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000006",
+      "Codigo": "btnNavDigitoVerificador",
+      "Nombre": "Menú · Dígito Verificador",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000007",
+      "Codigo": "btnNavRestoreSupabase",
+      "Nombre": "Menú · RestoreBackup y Nube",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000008",
+      "Codigo": "btnCambiarPassword",
+      "Nombre": "Menú · Cambiar Contraseña",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000009",
+      "Codigo": "btnGuardarFwd",
+      "Nombre": "Forwarders · Guardar Forwarder",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000010",
+      "Codigo": "btnNuevoFwd",
+      "Nombre": "Forwarders · Nuevo / Limpiar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000011",
+      "Codigo": "btnEliminarFwd",
+      "Nombre": "Forwarders · Eliminar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000012",
+      "Codigo": "btnSubirFoto",
+      "Nombre": "Forwarders · Seleccionar Imagen",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000013",
+      "Codigo": "btnGuardarDesp",
+      "Nombre": "Despachantes · Guardar Despachante",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000014",
+      "Codigo": "btnNuevoDesp",
+      "Nombre": "Despachantes · Nuevo / Limpiar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000015",
+      "Codigo": "btnEliminarDesp",
+      "Nombre": "Despachantes · Eliminar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000016",
+      "Codigo": "btnSubirFotoDesp",
+      "Nombre": "Despachantes · Seleccionar Imagen",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000017",
+      "Codigo": "btnGuardarPto",
+      "Nombre": "Puertos · Guardar Puerto / Aduana",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000018",
+      "Codigo": "btnNuevoPto",
+      "Nombre": "Puertos · Nuevo Puerto",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000019",
+      "Codigo": "btnBorrarPto",
+      "Nombre": "Puertos · Eliminar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000020",
+      "Codigo": "btnCrearUsuario",
+      "Nombre": "Usuarios · Crear",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000021",
+      "Codigo": "btnModificarUsuario",
+      "Nombre": "Usuarios · Modificar",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000022",
+      "Codigo": "btnDesbloquearUsuario",
+      "Nombre": "Usuarios · Desbloquear",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000023",
+      "Codigo": "btnActDesactUsuario",
+      "Nombre": "Usuarios · Act/Desact",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000024",
+      "Codigo": "btnResetPassUsuario",
+      "Nombre": "Usuarios · Cambiar Clave",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000025",
+      "Codigo": "btnVerificarDv",
+      "Nombre": "Dígito Verificador · Verificar Integridad",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000026",
+      "Codigo": "btnRecalcularDv",
+      "Nombre": "Dígito Verificador · Recalcular DV",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000027",
+      "Codigo": "btnCrearBackup",
+      "Nombre": "RestoreBackup · Generar Backup",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000028",
+      "Codigo": "btnEjecutarRestore",
+      "Nombre": "RestoreBackup · Cargar Base Actual",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000029",
+      "Codigo": "btnGuardarSupa",
+      "Nombre": "Supabase · Guardar y Probar Conexión",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000030",
+      "Codigo": "btnEmpujarNube",
+      "Nombre": "Supabase · Sincronizar Datos",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000031",
+      "Codigo": "btnActualizarLinkMapsPto",
+      "Nombre": "Puertos · Actualizar Link Google Maps",
+      "NombreFormulario": "FrmPanelAdmin"
+    },
+    {
+      "Id": "10000002-0000-0000-0000-000000000032",
+      "Codigo": "btnGuardarWhatsappTrabajo",
+      "Nombre": "Configuración · Guardar WhatsApp Trabaja con Nosotros",
+      "NombreFormulario": "FrmPanelAdmin"
+    }
+  ],
+  "Familias": [
+    {
+      "Id": "20000002-0000-0000-0000-000000000001",
+      "Codigo": "FAM_BOTONES_FORWARDERS",
+      "Nombre": "Botones Forwarders",
+      "HijosIds": [
+        "10000002-0000-0000-0000-000000000001",
+        "10000002-0000-0000-0000-000000000009",
+        "10000002-0000-0000-0000-000000000010",
+        "10000002-0000-0000-0000-000000000011",
+        "10000002-0000-0000-0000-000000000012"
+      ]
+    },
+    {
+      "Id": "20000002-0000-0000-0000-000000000002",
+      "Codigo": "FAM_BOTONES_DESPACHANTES",
+      "Nombre": "Botones Despachantes de Aduana",
+      "HijosIds": [
+        "10000002-0000-0000-0000-000000000002",
+        "10000002-0000-0000-0000-000000000013",
+        "10000002-0000-0000-0000-000000000014",
+        "10000002-0000-0000-0000-000000000015",
+        "10000002-0000-0000-0000-000000000016"
+      ]
+    },
+    {
+      "Id": "20000002-0000-0000-0000-000000000003",
+      "Codigo": "FAM_BOTONES_PUERTOS",
+      "Nombre": "Botones Puertos y Aduanas",
+      "HijosIds": [
+        "10000002-0000-0000-0000-000000000003",
+        "10000002-0000-0000-0000-000000000017",
+        "10000002-0000-0000-0000-000000000018",
+        "10000002-0000-0000-0000-000000000019",
+        "10000002-0000-0000-0000-000000000031"
+      ]
+    },
+    {
+      "Id": "20000002-0000-0000-0000-000000000004",
+      "Codigo": "FAM_BOTONES_USUARIOS_PERFILES",
+      "Nombre": "Botones Usuarios y Perfiles",
+      "HijosIds": [
+        "10000002-0000-0000-0000-000000000004",
+        "10000002-0000-0000-0000-000000000005",
+        "10000002-0000-0000-0000-000000000020",
+        "10000002-0000-0000-0000-000000000021",
+        "10000002-0000-0000-0000-000000000022",
+        "10000002-0000-0000-0000-000000000023",
+        "10000002-0000-0000-0000-000000000024",
+        "10000002-0000-0000-0000-000000000008"
+      ]
+    },
+    {
+      "Id": "20000002-0000-0000-0000-000000000005",
+      "Codigo": "FAM_BOTONES_DV_BACKUP_NUBE",
+      "Nombre": "Botones DV, Backup y Nube",
+      "HijosIds": [
+        "10000002-0000-0000-0000-000000000006",
+        "10000002-0000-0000-0000-000000000025",
+        "10000002-0000-0000-0000-000000000026",
+        "10000002-0000-0000-0000-000000000007",
+        "10000002-0000-0000-0000-000000000027",
+        "10000002-0000-0000-0000-000000000028",
+        "10000002-0000-0000-0000-000000000029",
+        "10000002-0000-0000-0000-000000000030",
+        "10000002-0000-0000-0000-000000000032"
+      ]
+    }
+  ],
+  "Perfiles": [
+    {
+      "Id": "30000002-0000-0000-0000-000000000001",
+      "Nombre": "Administrador",
+      "Descripcion": "Acceso total a todos los botones del sistema.",
+      "ComponentesAsignadosIds": [
+        "20000002-0000-0000-0000-000000000001",
+        "20000002-0000-0000-0000-000000000002",
+        "20000002-0000-0000-0000-000000000003",
+        "20000002-0000-0000-0000-000000000004",
+        "20000002-0000-0000-0000-000000000005"
+      ]
+    },
+    {
+      "Id": "30000002-0000-0000-0000-000000000002",
+      "Nombre": "Operador Logístico",
+      "Descripcion": "Acceso únicamente a los botones de Forwarders, Despachantes, Puertos y Cambiar Contraseña.",
+      "ComponentesAsignadosIds": [
+        "20000002-0000-0000-0000-000000000001",
+        "20000002-0000-0000-0000-000000000002",
+        "20000002-0000-0000-0000-000000000003",
+        "10000002-0000-0000-0000-000000000008"
+      ]
+    },
+    {
+      "Id": "002a7088-725e-4c4e-9b75-c5d984f67f6f",
+      "Nombre": "Test",
+      "Descripcion": "",
+      "ComponentesAsignadosIds": []
+    }
+  ],
+  "PerfilPorUsuario": {
+    "Admin": "30000002-0000-0000-0000-000000000001",
+    "CodigoMecha": "30000002-0000-0000-0000-000000000001"
+  },
+  "FichasUsuarios": [
+    {
+      "Username": "Admin",
+      "Dni": 11111111,
+      "Nombre": "Administrador",
+      "Apellido": "General",
+      "Bloqueado": false,
+      "PerfilId": "30000002-0000-0000-0000-000000000001"
+    },
+    {
+      "Username": "CodigoMecha",
+      "Dni": 41236101,
+      "Nombre": "Gustavo",
+      "Apellido": "Britez",
+      "Bloqueado": false,
+      "PerfilId": "30000002-0000-0000-0000-000000000001"
+    }
+  ]
+}'::jsonb, NOW())
+ON CONFLICT (clave) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW();
 
 CREATE OR REPLACE FUNCTION public.recalcular_digitos_verificadores(p_usuario VARCHAR DEFAULT 'SQL_INIT')
 RETURNS VOID
@@ -876,7 +1205,8 @@ BEGIN
         'digito_verificador', coalesce((SELECT jsonb_agg(CASE WHEN dv.tabla_nombre IN ('paises', 'ncm_catalogo') THEN jsonb_build_object('tabla_nombre', dv.tabla_nombre, 'dvv', dv.dvv, 'cantidad_registros', dv.cantidad_registros, 'snapshot_control', '[]'::jsonb, 'updated_at', dv.updated_at, 'updated_by', dv.updated_by) ELSE to_jsonb(dv) END) FROM public.digito_verificador dv), '[]'::jsonb),
         'rbac_store', v_rbac,
         'total_paises', (SELECT count(*)::INT FROM public.paises),
-        'total_ncm', (SELECT count(*)::INT FROM public.ncm_catalogo)
+        'total_ncm', (SELECT count(*)::INT FROM public.ncm_catalogo),
+        'whatsapp_trabaja_con_nosotros', (SELECT valor FROM public.parametros_sistema WHERE clave = 'WhatsappTrabajaConNosotros' LIMIT 1)
     );
 END;
 $$;
@@ -920,6 +1250,13 @@ BEGIN
         ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor, descripcion = EXCLUDED.descripcion, updated_at = NOW();
     END IF;
 
+    IF p_payload ? 'parametros' THEN
+        INSERT INTO public.parametros_sistema (clave, valor, descripcion, updated_at)
+        SELECT elem->>'clave', elem->>'valor', coalesce(elem->>'descripcion', ''), NOW()
+        FROM jsonb_array_elements(p_payload->'parametros') AS elem
+        ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor, descripcion = EXCLUDED.descripcion, updated_at = NOW();
+    END IF;
+
     IF p_payload ? 'admin_usuarios' AND jsonb_array_length(p_payload->'admin_usuarios') > 0 THEN
         DELETE FROM public.admin_usuarios WHERE id NOT IN (SELECT (elem->>'id')::UUID FROM jsonb_array_elements(p_payload->'admin_usuarios') AS elem WHERE elem ? 'id');
         INSERT INTO public.admin_usuarios (id, dni, nombre, apellido, username, password_hash, bloqueado, activo, perfil_id, password_updated_at, dvh)
@@ -946,5 +1283,44 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.admin_rpc_sincronizar_estado(TEXT, TEXT, JSONB) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.admin_rpc_sincronizar_estado(TEXT, TEXT, JSONB) TO anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.admin_rpc_guardar_whatsapp_trabajo(
+    p_username TEXT,
+    p_password TEXT,
+    p_whatsapp TEXT
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions, pg_temp
+AS $$
+DECLARE
+    v_user public.admin_usuarios%ROWTYPE;
+BEGIN
+    SELECT * INTO v_user
+    FROM public.admin_usuarios
+    WHERE lower(trim(username)) = lower(trim(coalesce(p_username, '')))
+    LIMIT 1;
+
+    IF NOT FOUND OR NOT v_user.activo OR coalesce(v_user.bloqueado, FALSE) THEN
+        RAISE EXCEPTION 'Sesión administrativa inválida o inactiva.';
+    END IF;
+
+    IF extensions.crypt(coalesce(p_password, ''), v_user.password_hash) <> v_user.password_hash THEN
+        RAISE EXCEPTION 'Credenciales de sesión inválidas.';
+    END IF;
+
+    INSERT INTO public.parametros_sistema (clave, valor, descripcion, updated_at)
+    VALUES ('WhatsappTrabajaConNosotros', trim(p_whatsapp), 'Número de WhatsApp oficial para contacto Trabaja con nosotros', NOW())
+    ON CONFLICT (clave) DO UPDATE SET
+        valor = EXCLUDED.valor,
+        descripcion = EXCLUDED.descripcion,
+        updated_at = NOW();
+
+    RETURN jsonb_build_object('ok', TRUE, 'whatsapp', trim(p_whatsapp));
+END;
+$$;
+REVOKE ALL ON FUNCTION public.admin_rpc_guardar_whatsapp_trabajo(TEXT, TEXT, TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.admin_rpc_guardar_whatsapp_trabajo(TEXT, TEXT, TEXT) TO anon, authenticated, service_role;
 
 COMMIT;
