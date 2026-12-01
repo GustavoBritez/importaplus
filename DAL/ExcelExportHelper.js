@@ -213,7 +213,6 @@
   function exportarComprobanteXlsx(data) {
     if (!data || typeof window === 'undefined') return;
 
-    const idCotizacion = data.idCotizacion || 'IMP-2026';
     const descripcion = data.descripcion || 'Mercadería';
     const pais = data.pais || 'Extrazona';
     const regimen = data.regimen || 'Régimen General Aduanero';
@@ -240,7 +239,6 @@
           { value: '', style: 1 }
         ]
       },
-      { height: 22, cells: [{ value: 'ID Comprobante', style: 2 }, { value: idCotizacion, style: 3 }, { value: '', style: 3 }] },
       { height: 22, cells: [{ value: 'Fecha de Emisión', style: 2 }, { value: new Date(data.fechaEmision || Date.now()).toLocaleString('es-AR'), style: 3 }, { value: '', style: 3 }] },
       { height: 36, cells: [{ value: 'Descripción del Producto', style: 2 }, { value: descripcion, style: 3 }, { value: '', style: 3 }] },
       { height: 22, cells: [{ value: 'País de Origen', style: 2 }, { value: pais, style: 3 }, { value: '', style: 3 }] },
@@ -316,11 +314,10 @@
       { name: 'xl/worksheets/sheet1.xml', content: buildWorksheetXml(rows) }
     ]);
 
-    const safeDownloadId = String(idCotizacion || 'IMP-2026').replace(/[^a-zA-Z0-9_-]/g, '');
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Comprobante_ImportaPlus_${safeDownloadId || 'IMP'}.xlsx`;
+    a.download = 'Comprobante_ImportaPlus.xlsx';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

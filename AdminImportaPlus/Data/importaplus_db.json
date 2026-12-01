@@ -10,7 +10,7 @@
       "bloqueado": false,
       "activo": true,
       "perfil_id": "30000002-0000-0000-0000-000000000001",
-      "ultimo_acceso": "2026-11-30T23:33:25.340398+00:00",
+      "ultimo_acceso": "2026-12-01T00:08:07.824364+00:00",
       "password_updated_at": "2026-11-24T22:33:49.533601+00:00",
       "dvh": "0b5dc9c0dfa0653ee9c583e0693c6e9f051d4e0c2b5350e4b22af79b104f8db5"
     },
@@ -32,13 +32,13 @@
   "Forwarders": [
     {
       "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
-      "nombre": "Bonelli & Asociados Global Logistics",
+      "nombre": "T8",
       "imagen_url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5491143218800",
       "email": "contacto@importaplus.com.ar",
       "orden": 1,
       "activo": true,
-      "dvh": "b84d170d2603e6f9c212d4e7c720c05dcf2b0ab477f001e5b398f9b8bc6f5c83"
+      "dvh": "4270353a82a6c27d512edfc2d2b1bdad15e2ff82a252f97c5fffd2aa3287df0a"
     },
     {
       "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
@@ -52,45 +52,55 @@
     },
     {
       "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
-      "nombre": "Ezeiza Express Cargo & Customs",
+      "nombre": "T6",
       "imagen_url": "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5491144802233",
       "email": "ezeiza@importaplus.com.ar",
       "orden": 3,
       "activo": true,
-      "dvh": "4e873bca6d1623d8b035566e8c8882da18a4292745e88c1c27f0a4327d330678"
+      "dvh": "e452308d4f0b30296ef2bf445cb0a905c1cc9f3efe2d6b4b9e47eb5751d5ca96"
     },
     {
       "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
-      "nombre": "Andina Multimodal Internacional",
+      "nombre": "T6",
       "imagen_url": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5492614205544",
       "email": "mendoza@importaplus.com.ar",
-      "orden": 4,
+      "orden": 5,
       "activo": true,
-      "dvh": "5a4c7a23b492873e0c2b631ba62e8c892e4972dd24ce9192d591d9bb81001762"
+      "dvh": "10af5f5f56747e880fc7f8444e003251f9a5daeeefa923de3402a1307fd494b1"
     }
   ],
   "Despachantes": [
     {
       "id": "e1111111-1111-1111-1111-111111111111",
-      "nombre": "Bonelli & Asociados Despachantes DGA",
+      "nombre": "T1",
       "imagen_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5491143218800",
       "email": "despachos@importaplus.com.ar",
       "orden": 1,
       "activo": true,
-      "dvh": "5253e690b370b8d73f1ceaea6926828fe5ee2c0012f0807a361cdcb0e759c7d5"
+      "dvh": "98631812335fe51e719bb535ff1262eaf26190d5c9ed457cf61fb19744c84d84"
     },
     {
       "id": "e2222222-2222-2222-2222-222222222222",
-      "nombre": "Ezeiza Express Despachos Aduaneros",
+      "nombre": "T2",
       "imagen_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5491144802233",
       "email": "ezeiza@importaplus.com.ar",
       "orden": 2,
       "activo": true,
-      "dvh": "9d707fd99fda58e2825038466e195cfb35db83b25b71b7b22a8c6092435c08d5"
+      "dvh": "ed8f445e10dca05f7eea20c73cc5b14d298f562ace6afc1fc2a8a5d9a14040ec"
+    },
+    {
+      "id": "e4444444-4444-4444-4444-444444444444",
+      "nombre": "T7",
+      "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5492614205544",
+      "email": "cuyo@importaplus.com.ar",
+      "orden": 4,
+      "activo": true,
+      "dvh": "0bf03db575f51a5b1b5436af5a525c6ba49b097db62175bee9a736ea1f33cb2d"
     },
     {
       "id": "e3333333-3333-3333-3333-333333333333",
@@ -98,19 +108,9 @@
       "imagen_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
       "whatsapp": "+5491150903344",
       "email": "aduanas@importaplus.com.ar",
-      "orden": 3,
+      "orden": 5,
       "activo": true,
-      "dvh": "0cef72cbb00d099dfbe60c4cbfc28c93c4bf97820e1882ed22c9e902d6130f72"
-    },
-    {
-      "id": "e4444444-4444-4444-4444-444444444444",
-      "nombre": "Andes & Pacífico Despachantes Matriculados",
-      "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
-      "whatsapp": "+5492614205544",
-      "email": "cuyo@importaplus.com.ar",
-      "orden": 4,
-      "activo": true,
-      "dvh": "dc74f2298eaaaddd13a2191ab6880c2a5adf34ee3e2e70b27e88a3743d755df2"
+      "dvh": "80b24bfd7fbea12b4fe5de113a422e443a29e17f3336bbfe4aa332e73e830beb"
     }
   ],
   "PuertosAduanas": [
@@ -319,7 +319,7 @@
           "pk": "Admin",
           "dvh": "0b5dc9c0dfa0653ee9c583e0693c6e9f051d4e0c2b5350e4b22af79b104f8db5",
           "campos": {
-            "activo": true,
+            "activo": "true",
             "username": "Admin",
             "password_hash": "$2a$11$DrZIXru/..."
           }
@@ -328,85 +328,28 @@
           "pk": "CodigoMecha",
           "dvh": "524afb676695047bf0a69e5293239747428ce707b8ac9f72966f71abd6484c7f",
           "campos": {
-            "activo": false,
+            "activo": "false",
             "username": "CodigoMecha",
             "password_hash": "$2a$11$RiB.0pHJ..."
           }
         }
       ],
-      "updated_at": "2026-11-30T23:32:48.515887+00:00",
-      "updated_by": "INITIAL_SETUP"
-    },
-    {
-      "tabla_nombre": "despachantes",
-      "dvv": "943cbd9a2634b92e9f2b4dc24f08411f0aae17042e675a94ddb904df7b365be6",
-      "cantidad_registros": 4,
-      "snapshot_control": [
-        {
-          "pk": "e1111111-1111-1111-1111-111111111111",
-          "dvh": "5253e690b370b8d73f1ceaea6926828fe5ee2c0012f0807a361cdcb0e759c7d5",
-          "campos": {
-            "email": "despachos@importaplus.com.ar",
-            "orden": 1,
-            "activo": true,
-            "nombre": "Bonelli & Asociados Despachantes DGA",
-            "whatsapp": "+5491143218800",
-            "imagen_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
-          }
-        },
-        {
-          "pk": "e2222222-2222-2222-2222-222222222222",
-          "dvh": "9d707fd99fda58e2825038466e195cfb35db83b25b71b7b22a8c6092435c08d5",
-          "campos": {
-            "email": "ezeiza@importaplus.com.ar",
-            "orden": 2,
-            "activo": true,
-            "nombre": "Ezeiza Express Despachos Aduaneros",
-            "whatsapp": "+5491144802233",
-            "imagen_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
-          }
-        },
-        {
-          "pk": "e3333333-3333-3333-3333-333333333333",
-          "dvh": "0cef72cbb00d099dfbe60c4cbfc28c93c4bf97820e1882ed22c9e902d6130f72",
-          "campos": {
-            "email": "aduanas@importaplus.com.ar",
-            "orden": 3,
-            "activo": true,
-            "nombre": "Estudio Aduanero Río de la Plata",
-            "whatsapp": "+5491150903344",
-            "imagen_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
-          }
-        },
-        {
-          "pk": "e4444444-4444-4444-4444-444444444444",
-          "dvh": "dc74f2298eaaaddd13a2191ab6880c2a5adf34ee3e2e70b27e88a3743d755df2",
-          "campos": {
-            "email": "cuyo@importaplus.com.ar",
-            "orden": 4,
-            "activo": true,
-            "nombre": "Andes & Pacífico Despachantes Matriculados",
-            "whatsapp": "+5492614205544",
-            "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
-          }
-        }
-      ],
-      "updated_at": "2026-11-30T23:32:48.515887+00:00",
-      "updated_by": "INITIAL_SETUP"
+      "updated_at": "2026-12-01T00:08:05.909647+00:00",
+      "updated_by": "Admin"
     },
     {
       "tabla_nombre": "forwarders",
-      "dvv": "b71a3a521b4cd132f68e6a7ceac5ce01440b04a94431dbdb445b52526b5e627d",
+      "dvv": "792f8961feee03507552079f21c2aaf605d9882ea98cb61fd30e5c16a2319be9",
       "cantidad_registros": 4,
       "snapshot_control": [
         {
           "pk": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
-          "dvh": "b84d170d2603e6f9c212d4e7c720c05dcf2b0ab477f001e5b398f9b8bc6f5c83",
+          "dvh": "4270353a82a6c27d512edfc2d2b1bdad15e2ff82a252f97c5fffd2aa3287df0a",
           "campos": {
             "email": "contacto@importaplus.com.ar",
-            "orden": 1,
-            "activo": true,
-            "nombre": "Bonelli & Asociados Global Logistics",
+            "orden": "1",
+            "activo": "true",
+            "nombre": "T8",
             "whatsapp": "+5491143218800",
             "imagen_url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
           }
@@ -416,8 +359,8 @@
           "dvh": "f8e27068a790ef17f7733995d5b3c76a09abac9cd4f1d4857b4c73257a106a7e",
           "campos": {
             "email": "operaciones@importaplus.com.ar",
-            "orden": 2,
-            "activo": true,
+            "orden": "2",
+            "activo": "true",
             "nombre": "NEXA Ocean & Air Forwarding",
             "whatsapp": "+5491152391100",
             "imagen_url": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=600&q=80"
@@ -425,31 +368,88 @@
         },
         {
           "pk": "cccccccc-cccc-cccc-cccc-cccccccccccc",
-          "dvh": "4e873bca6d1623d8b035566e8c8882da18a4292745e88c1c27f0a4327d330678",
+          "dvh": "e452308d4f0b30296ef2bf445cb0a905c1cc9f3efe2d6b4b9e47eb5751d5ca96",
           "campos": {
             "email": "ezeiza@importaplus.com.ar",
-            "orden": 3,
-            "activo": true,
-            "nombre": "Ezeiza Express Cargo & Customs",
+            "orden": "3",
+            "activo": "true",
+            "nombre": "T6",
             "whatsapp": "+5491144802233",
             "imagen_url": "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=600&q=80"
           }
         },
         {
           "pk": "dddddddd-dddd-dddd-dddd-dddddddddddd",
-          "dvh": "5a4c7a23b492873e0c2b631ba62e8c892e4972dd24ce9192d591d9bb81001762",
+          "dvh": "10af5f5f56747e880fc7f8444e003251f9a5daeeefa923de3402a1307fd494b1",
           "campos": {
             "email": "mendoza@importaplus.com.ar",
-            "orden": 4,
-            "activo": true,
-            "nombre": "Andina Multimodal Internacional",
+            "orden": "5",
+            "activo": "true",
+            "nombre": "T6",
             "whatsapp": "+5492614205544",
             "imagen_url": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80"
           }
         }
       ],
-      "updated_at": "2026-11-30T23:32:48.515887+00:00",
-      "updated_by": "INITIAL_SETUP"
+      "updated_at": "2026-12-01T00:08:05.909647+00:00",
+      "updated_by": "Admin"
+    },
+    {
+      "tabla_nombre": "despachantes",
+      "dvv": "8f70db63b1be7de160b1e94169588fe4c3735eef777957100e1b6605549f613f",
+      "cantidad_registros": 4,
+      "snapshot_control": [
+        {
+          "pk": "e1111111-1111-1111-1111-111111111111",
+          "dvh": "98631812335fe51e719bb535ff1262eaf26190d5c9ed457cf61fb19744c84d84",
+          "campos": {
+            "email": "despachos@importaplus.com.ar",
+            "orden": "1",
+            "activo": "true",
+            "nombre": "T1",
+            "whatsapp": "+5491143218800",
+            "imagen_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "e2222222-2222-2222-2222-222222222222",
+          "dvh": "ed8f445e10dca05f7eea20c73cc5b14d298f562ace6afc1fc2a8a5d9a14040ec",
+          "campos": {
+            "email": "ezeiza@importaplus.com.ar",
+            "orden": "2",
+            "activo": "true",
+            "nombre": "T2",
+            "whatsapp": "+5491144802233",
+            "imagen_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "e4444444-4444-4444-4444-444444444444",
+          "dvh": "0bf03db575f51a5b1b5436af5a525c6ba49b097db62175bee9a736ea1f33cb2d",
+          "campos": {
+            "email": "cuyo@importaplus.com.ar",
+            "orden": "4",
+            "activo": "true",
+            "nombre": "T7",
+            "whatsapp": "+5492614205544",
+            "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "e3333333-3333-3333-3333-333333333333",
+          "dvh": "80b24bfd7fbea12b4fe5de113a422e443a29e17f3336bbfe4aa332e73e830beb",
+          "campos": {
+            "email": "aduanas@importaplus.com.ar",
+            "orden": "5",
+            "activo": "true",
+            "nombre": "Estudio Aduanero Río de la Plata",
+            "whatsapp": "+5491150903344",
+            "imagen_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+          }
+        }
+      ],
+      "updated_at": "2026-12-01T00:08:05.909647+00:00",
+      "updated_by": "Admin"
     },
     {
       "tabla_nombre": "puertos_aduanas",
@@ -512,8 +512,8 @@
           }
         }
       ],
-      "updated_at": "2026-11-30T23:32:48.515887+00:00",
-      "updated_by": "INITIAL_SETUP"
+      "updated_at": "2026-12-01T00:08:05.909647+00:00",
+      "updated_by": "Admin"
     },
     {
       "tabla_nombre": "paises",
@@ -611,7 +611,7 @@
           }
         }
       ],
-      "updated_at": "2026-11-30T23:33:27.5948151+00:00",
+      "updated_at": "2026-12-01T00:08:10.0563296+00:00",
       "updated_by": "LOCAL_MIRROR"
     },
     {
@@ -670,7 +670,7 @@
           }
         }
       ],
-      "updated_at": "2026-11-30T23:33:27.5948151+00:00",
+      "updated_at": "2026-12-01T00:08:10.0563296+00:00",
       "updated_by": "LOCAL_MIRROR"
     }
   ]
