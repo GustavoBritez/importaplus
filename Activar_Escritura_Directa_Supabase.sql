@@ -68,7 +68,7 @@ INSERT INTO public.parametros_sistema (clave, valor, descripcion) VALUES
 ON CONFLICT (clave) DO NOTHING;
 
 INSERT INTO public.admin_seguridad_rbac (clave, payload, updated_at)
-VALUES ('ROLES_STORE_V2', '﻿{
+VALUES ('ROLES_STORE_V2', '{
   "SchemaVersion": 2,
   "Permisos": [
     {

@@ -873,6 +873,10 @@ public sealed partial class RepositorioDatosDAL
             var payloadWeb = new
             {
                 updatedAt = DateTimeOffset.UtcNow.ToString("O"),
+                contacto = new
+                {
+                    whatsappTrabajaConNosotros = ObtenerWhatsappTrabajaConNosotrosEnMemoria()
+                },
                 forwarders = db.Forwarders
                     .Where(f => f.Activo)
                     .OrderBy(f => f.Orden)

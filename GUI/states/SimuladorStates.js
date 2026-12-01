@@ -36,10 +36,12 @@ function renderHamburgerMenu(ctrl) {
         id="dropdown-hamburguesa"
         class="apple-popover ${isOpenClass} absolute right-0 mt-2 min-w-[194px] rounded-[14px] p-1 z-50"
       >
-        <button
-          type="button"
-          onclick="window.app.abrirWhatsappTrabajaConNosotros()"
-          class="apple-popover-item group w-full px-2.5 py-2 rounded-[10px] text-left flex items-center justify-between gap-3 cursor-pointer select-none"
+        <a
+          href="${ctrl.obtenerUrlWhatsappTrabajaConNosotros()}"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="window.app.cerrarMenuHamburguesa()"
+          class="apple-popover-item group w-full px-2.5 py-2 rounded-[10px] text-left flex items-center justify-between gap-3 cursor-pointer select-none no-underline block"
         >
           <span class="flex items-center gap-2.5 min-w-0">
             <span class="inline-flex items-center justify-center w-[22px] h-[22px] rounded-[7px] bg-[#1d1d1f]/[0.05] group-hover:bg-[#25D366]/[0.13] text-[#1d1d1f]/70 group-hover:text-[#179c49] transition-colors duration-200 shrink-0">
@@ -54,7 +56,7 @@ function renderHamburgerMenu(ctrl) {
           <svg class="w-3 h-3 text-[#1d1d1f]/30 group-hover:text-[#1d1d1f]/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17L17 7M9 7h8v8" />
           </svg>
-        </button>
+        </a>
       </div>
     </div>
   `;

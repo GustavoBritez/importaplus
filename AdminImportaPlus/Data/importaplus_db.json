@@ -1,4 +1,4 @@
-{
+﻿{
   "AdminUsuarios": [
     {
       "id": "99999999-9999-9999-9999-999999999999",
@@ -10,7 +10,7 @@
       "bloqueado": false,
       "activo": true,
       "perfil_id": "30000002-0000-0000-0000-000000000001",
-      "ultimo_acceso": "2026-11-27T23:47:18.784026+00:00",
+      "ultimo_acceso": "2026-11-30T23:33:25.340398+00:00",
       "password_updated_at": "2026-11-24T22:33:49.533601+00:00",
       "dvh": "0b5dc9c0dfa0653ee9c583e0693c6e9f051d4e0c2b5350e4b22af79b104f8db5"
     },
@@ -20,16 +20,26 @@
       "nombre": "Gustavo",
       "apellido": "Britez",
       "username": "CodigoMecha",
-      "password_hash": "$2a$11$aWmr.cGFXwFZJfopl6s03OLFggDBFID2JZwfCyXklkfhFiDVjwJxO",
+      "password_hash": "$2a$11$RiB.0pHJD5QKiZoE0L4Mb.BWy0wyDR5SoMPAP6eGcy9jNMPLOzBa.",
       "bloqueado": false,
-      "activo": true,
+      "activo": false,
       "perfil_id": "30000002-0000-0000-0000-000000000001",
       "ultimo_acceso": null,
-      "password_updated_at": "2026-11-27T23:46:48.044594+00:00",
-      "dvh": "5d835b836be21cf2fa3296e7ace3510bb6940f7f2b1ee906b1aa0aceb95ae74e"
+      "password_updated_at": "2026-11-30T23:23:56.866211+00:00",
+      "dvh": "524afb676695047bf0a69e5293239747428ce707b8ac9f72966f71abd6484c7f"
     }
   ],
   "Forwarders": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "nombre": "Bonelli & Asociados Global Logistics",
+      "imagen_url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5491143218800",
+      "email": "contacto@importaplus.com.ar",
+      "orden": 1,
+      "activo": true,
+      "dvh": "b84d170d2603e6f9c212d4e7c720c05dcf2b0ab477f001e5b398f9b8bc6f5c83"
+    },
     {
       "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
       "nombre": "NEXA Ocean & Air Forwarding",
@@ -39,9 +49,39 @@
       "orden": 2,
       "activo": true,
       "dvh": "f8e27068a790ef17f7733995d5b3c76a09abac9cd4f1d4857b4c73257a106a7e"
+    },
+    {
+      "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+      "nombre": "Ezeiza Express Cargo & Customs",
+      "imagen_url": "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5491144802233",
+      "email": "ezeiza@importaplus.com.ar",
+      "orden": 3,
+      "activo": true,
+      "dvh": "4e873bca6d1623d8b035566e8c8882da18a4292745e88c1c27f0a4327d330678"
+    },
+    {
+      "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+      "nombre": "Andina Multimodal Internacional",
+      "imagen_url": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5492614205544",
+      "email": "mendoza@importaplus.com.ar",
+      "orden": 4,
+      "activo": true,
+      "dvh": "5a4c7a23b492873e0c2b631ba62e8c892e4972dd24ce9192d591d9bb81001762"
     }
   ],
   "Despachantes": [
+    {
+      "id": "e1111111-1111-1111-1111-111111111111",
+      "nombre": "Bonelli & Asociados Despachantes DGA",
+      "imagen_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5491143218800",
+      "email": "despachos@importaplus.com.ar",
+      "orden": 1,
+      "activo": true,
+      "dvh": "5253e690b370b8d73f1ceaea6926828fe5ee2c0012f0807a361cdcb0e759c7d5"
+    },
     {
       "id": "e2222222-2222-2222-2222-222222222222",
       "nombre": "Ezeiza Express Despachos Aduaneros",
@@ -61,6 +101,16 @@
       "orden": 3,
       "activo": true,
       "dvh": "0cef72cbb00d099dfbe60c4cbfc28c93c4bf97820e1882ed22c9e902d6130f72"
+    },
+    {
+      "id": "e4444444-4444-4444-4444-444444444444",
+      "nombre": "Andes & Pacífico Despachantes Matriculados",
+      "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+      "whatsapp": "+5492614205544",
+      "email": "cuyo@importaplus.com.ar",
+      "orden": 4,
+      "activo": true,
+      "dvh": "dc74f2298eaaaddd13a2191ab6880c2a5adf34ee3e2e70b27e88a3743d755df2"
     }
   ],
   "PuertosAduanas": [
@@ -71,7 +121,7 @@
       "provincia": "Buenos Aires",
       "codigo_sim": "ADU-073-EZE",
       "operador": "ARCA-DGA / Aeropuertos Argentina 2000",
-      "infraestructura": "Terminal de Cargas Aéreas (TCA) con cámaras frigoríficas y depósito fiscal.",
+      "infraestructura": "Terminal de Cargas Aéreas (TCA) con cámaras frigoríficas certificadas y depósito fiscal de alta seguridad.",
       "latitud": -34.822200,
       "longitud": -58.535800,
       "google_maps_url": "https://www.google.com/maps?rlz=1C1CHBF_esAR1044AR1044&fvr=1&pvq=CgkvbS8wMWt5M2Q&vet=10CAAQoqAOahcKEwjA8MSXjKmYAxUAAAAAHQAAAAAQDQ..i&cs=0&um=1&ie=UTF-8&fb=1&gl=ar&sa=X&ftid=0x95bcd0f4e2dea557:0xf19b6f81d441cc3b",
@@ -84,7 +134,7 @@
       "provincia": "Mendoza",
       "codigo_sim": "ADU-042-PCR",
       "operador": "Gendarmería Nacional / ARCA-DGA",
-      "infraestructura": "Complejo Fronterizo Los Horcones - Corredor Bioceánico.",
+      "infraestructura": "Complejo Fronterizo Los Horcones (Argentina) - Los Libertadores (Chile). Corredor Bioceánico.",
       "latitud": -32.835300,
       "longitud": -70.064900,
       "google_maps_url": "https://www.google.com/maps/place/Paso+Cristo+Redentor/data=!4m2!3m1!1s0x9687f4f987c60a21:0x85b25d9333d7e10b?sa=X&ved=1t:155783&ictx=111",
@@ -97,7 +147,7 @@
       "provincia": "Ciudad Autónoma de Buenos Aires",
       "codigo_sim": "ADU-001-PBA",
       "operador": "AGPSE (Administración General de Puertos)",
-      "infraestructura": "Terminales 1, 2, 3, 4 y 5 (Puerto Nuevo). Escáneres de alta penetración.",
+      "infraestructura": "Terminales 1, 2, 3, 4 y 5 (Puerto Nuevo). Escáneres de alta penetración no intrusivos.",
       "latitud": -34.598500,
       "longitud": -58.373100,
       "google_maps_url": "https://www.google.com/maps/place/Encarnaci%C3%B3n+Ezcurra+320,+C1107+Cdad.+Aut%C3%B3noma+de+Buenos+Aires/@-34.5908026,-58.3704644,16.79z/data=!4m6!3m5!1s0x95a334d72473ee5b:0x11b42bbb998547cc!8m2!3d-34.6160181!4d-58.362668!16s%2Fg%2F11r_wsrldj?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
@@ -110,7 +160,7 @@
       "provincia": "Buenos Aires",
       "codigo_sim": "ADU-038-MDP",
       "operador": "Consorcio Portuario Regional Mar del Plata",
-      "infraestructura": "Terminal de contenedores y carga frigorífica industrial regional.",
+      "infraestructura": "Terminal de contenedores y carga frigorífica para industria textil, pesquera e industrial regional.",
       "latitud": -38.005500,
       "longitud": -57.542600,
       "google_maps_url": "https://www.google.com/maps/place/Puerto+de+Mar+del+Plata/@-38.050254,-57.5463923,16z/data=!4m10!1m2!2m1!1sPuerto+de+Mar+del+Plata!3m6!1s0x9584ddf29129483b:0x4d4bf245aff78945!8m2!3d-38.050254!4d-57.5381526!15sChdQdWVydG8gZGUgTWFyIGRlbCBQbGF0YVoZIhdwdWVydG8gZGUgbWFyIGRlbCBwbGF0YZIBDGZpc2hpbmdfcGllcpoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VSMGEweHFlbTlCUlJBQuABAPoBBAgAED4!16s%2Fg%2F120mbqxd?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
@@ -123,7 +173,7 @@
       "provincia": "Santa Fe",
       "codigo_sim": "ADU-052-ROS",
       "operador": "Ente Administrador Puerto Rosario (ENAPRO)",
-      "infraestructura": "Muelle de aguas profundas sobre la Hidrovía Paraná-Paraguay.",
+      "infraestructura": "Muelle de aguas profundas sobre la Hidrovía Paraná-Paraguay. Conexión ferroviaria directa.",
       "latitud": -32.946800,
       "longitud": -60.639300,
       "google_maps_url": "https://www.google.com/maps/place/Puerto+Rosario/data=!4m2!3m1!1s0x0:0x7e1e8c154b58d906?sa=X&ved=1t:2428&ictx=111",
@@ -262,84 +312,144 @@
   "DigitosVerificadores": [
     {
       "tabla_nombre": "admin_usuarios",
-      "dvv": "b811b87592497ae086a12c826cba97fac88d8c3b7f08c2f5e6783b57cb91952a",
+      "dvv": "173fba27166e107484ec1510c6bd1a75c2dfc611792e68b63b9f9f2dde1e632c",
       "cantidad_registros": 2,
       "snapshot_control": [
         {
           "pk": "Admin",
           "dvh": "0b5dc9c0dfa0653ee9c583e0693c6e9f051d4e0c2b5350e4b22af79b104f8db5",
           "campos": {
+            "activo": true,
             "username": "Admin",
-            "password_hash": "$2a$11$DrZIXru/...",
-            "activo": "true"
+            "password_hash": "$2a$11$DrZIXru/..."
           }
         },
         {
           "pk": "CodigoMecha",
-          "dvh": "5d835b836be21cf2fa3296e7ace3510bb6940f7f2b1ee906b1aa0aceb95ae74e",
+          "dvh": "524afb676695047bf0a69e5293239747428ce707b8ac9f72966f71abd6484c7f",
           "campos": {
+            "activo": false,
             "username": "CodigoMecha",
-            "password_hash": "$2a$11$aWmr.cGF...",
-            "activo": "true"
+            "password_hash": "$2a$11$RiB.0pHJ..."
           }
         }
       ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
-    },
-    {
-      "tabla_nombre": "forwarders",
-      "dvv": "ad83ec55a67af77fad379a2dc67fbd61a278f60b17eb719966ce56fd8b4f54db",
-      "cantidad_registros": 1,
-      "snapshot_control": [
-        {
-          "pk": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
-          "dvh": "f8e27068a790ef17f7733995d5b3c76a09abac9cd4f1d4857b4c73257a106a7e",
-          "campos": {
-            "nombre": "NEXA Ocean & Air Forwarding",
-            "imagen_url": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=600&q=80",
-            "whatsapp": "+5491152391100",
-            "email": "operaciones@importaplus.com.ar",
-            "orden": "2",
-            "activo": "true"
-          }
-        }
-      ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
+      "updated_at": "2026-11-30T23:32:48.515887+00:00",
+      "updated_by": "INITIAL_SETUP"
     },
     {
       "tabla_nombre": "despachantes",
-      "dvv": "887c3c362de9b8a5cdaf423c54077405167b7cf82649579ce5600815c2badd7b",
-      "cantidad_registros": 2,
+      "dvv": "943cbd9a2634b92e9f2b4dc24f08411f0aae17042e675a94ddb904df7b365be6",
+      "cantidad_registros": 4,
       "snapshot_control": [
+        {
+          "pk": "e1111111-1111-1111-1111-111111111111",
+          "dvh": "5253e690b370b8d73f1ceaea6926828fe5ee2c0012f0807a361cdcb0e759c7d5",
+          "campos": {
+            "email": "despachos@importaplus.com.ar",
+            "orden": 1,
+            "activo": true,
+            "nombre": "Bonelli & Asociados Despachantes DGA",
+            "whatsapp": "+5491143218800",
+            "imagen_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+          }
+        },
         {
           "pk": "e2222222-2222-2222-2222-222222222222",
           "dvh": "9d707fd99fda58e2825038466e195cfb35db83b25b71b7b22a8c6092435c08d5",
           "campos": {
-            "nombre": "Ezeiza Express Despachos Aduaneros",
-            "imagen_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
-            "whatsapp": "+5491144802233",
             "email": "ezeiza@importaplus.com.ar",
-            "orden": "2",
-            "activo": "true"
+            "orden": 2,
+            "activo": true,
+            "nombre": "Ezeiza Express Despachos Aduaneros",
+            "whatsapp": "+5491144802233",
+            "imagen_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
           }
         },
         {
           "pk": "e3333333-3333-3333-3333-333333333333",
           "dvh": "0cef72cbb00d099dfbe60c4cbfc28c93c4bf97820e1882ed22c9e902d6130f72",
           "campos": {
-            "nombre": "Estudio Aduanero Río de la Plata",
-            "imagen_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
-            "whatsapp": "+5491150903344",
             "email": "aduanas@importaplus.com.ar",
-            "orden": "3",
-            "activo": "true"
+            "orden": 3,
+            "activo": true,
+            "nombre": "Estudio Aduanero Río de la Plata",
+            "whatsapp": "+5491150903344",
+            "imagen_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "e4444444-4444-4444-4444-444444444444",
+          "dvh": "dc74f2298eaaaddd13a2191ab6880c2a5adf34ee3e2e70b27e88a3743d755df2",
+          "campos": {
+            "email": "cuyo@importaplus.com.ar",
+            "orden": 4,
+            "activo": true,
+            "nombre": "Andes & Pacífico Despachantes Matriculados",
+            "whatsapp": "+5492614205544",
+            "imagen_url": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
           }
         }
       ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
+      "updated_at": "2026-11-30T23:32:48.515887+00:00",
+      "updated_by": "INITIAL_SETUP"
+    },
+    {
+      "tabla_nombre": "forwarders",
+      "dvv": "b71a3a521b4cd132f68e6a7ceac5ce01440b04a94431dbdb445b52526b5e627d",
+      "cantidad_registros": 4,
+      "snapshot_control": [
+        {
+          "pk": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "dvh": "b84d170d2603e6f9c212d4e7c720c05dcf2b0ab477f001e5b398f9b8bc6f5c83",
+          "campos": {
+            "email": "contacto@importaplus.com.ar",
+            "orden": 1,
+            "activo": true,
+            "nombre": "Bonelli & Asociados Global Logistics",
+            "whatsapp": "+5491143218800",
+            "imagen_url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "dvh": "f8e27068a790ef17f7733995d5b3c76a09abac9cd4f1d4857b4c73257a106a7e",
+          "campos": {
+            "email": "operaciones@importaplus.com.ar",
+            "orden": 2,
+            "activo": true,
+            "nombre": "NEXA Ocean & Air Forwarding",
+            "whatsapp": "+5491152391100",
+            "imagen_url": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+          "dvh": "4e873bca6d1623d8b035566e8c8882da18a4292745e88c1c27f0a4327d330678",
+          "campos": {
+            "email": "ezeiza@importaplus.com.ar",
+            "orden": 3,
+            "activo": true,
+            "nombre": "Ezeiza Express Cargo & Customs",
+            "whatsapp": "+5491144802233",
+            "imagen_url": "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=600&q=80"
+          }
+        },
+        {
+          "pk": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+          "dvh": "5a4c7a23b492873e0c2b631ba62e8c892e4972dd24ce9192d591d9bb81001762",
+          "campos": {
+            "email": "mendoza@importaplus.com.ar",
+            "orden": 4,
+            "activo": true,
+            "nombre": "Andina Multimodal Internacional",
+            "whatsapp": "+5492614205544",
+            "imagen_url": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80"
+          }
+        }
+      ],
+      "updated_at": "2026-11-30T23:32:48.515887+00:00",
+      "updated_by": "INITIAL_SETUP"
     },
     {
       "tabla_nombre": "puertos_aduanas",
@@ -351,10 +461,10 @@
           "dvh": "5d5b7e674ee074cfbf9a68761002eb5d9d33ae563294b9604d18d9ab001dc0e7",
           "campos": {
             "nombre": "Aduana de Ezeiza",
-            "via_ingreso": "AEREA",
+            "operador": "ARCA-DGA / Aeropuertos Argentina 2000",
             "provincia": "Buenos Aires",
             "codigo_sim": "ADU-073-EZE",
-            "operador": "ARCA-DGA / Aeropuertos Argentina 2000"
+            "via_ingreso": "AEREA"
           }
         },
         {
@@ -362,10 +472,10 @@
           "dvh": "95175182d4d17c2ccdcce40586d8f4a586d7d18afe4009150e3f178d1f996636",
           "campos": {
             "nombre": "Paso Cristo Redentor",
-            "via_ingreso": "TERRESTRE",
+            "operador": "Gendarmería Nacional / ARCA-DGA",
             "provincia": "Mendoza",
             "codigo_sim": "ADU-042-PCR",
-            "operador": "Gendarmería Nacional / ARCA-DGA"
+            "via_ingreso": "TERRESTRE"
           }
         },
         {
@@ -373,10 +483,10 @@
           "dvh": "69aad0cfdf969f794b7fc0eae0d18f672ae8a9dddd0b2f81d5843317518cb29a",
           "campos": {
             "nombre": "Puerto de Buenos Aires",
-            "via_ingreso": "MARITIMA_FLUVIAL",
+            "operador": "AGPSE (Administración General de Puertos)",
             "provincia": "Ciudad Autónoma de Buenos Aires",
             "codigo_sim": "ADU-001-PBA",
-            "operador": "AGPSE (Administración General de Puertos)"
+            "via_ingreso": "MARITIMA_FLUVIAL"
           }
         },
         {
@@ -384,10 +494,10 @@
           "dvh": "5886d930b6f8a78a10ebdc388ed457c9fce7914da5e01c4025015844fc409314",
           "campos": {
             "nombre": "Puerto de Mar del Plata",
-            "via_ingreso": "MARITIMA_FLUVIAL",
+            "operador": "Consorcio Portuario Regional Mar del Plata",
             "provincia": "Buenos Aires",
             "codigo_sim": "ADU-038-MDP",
-            "operador": "Consorcio Portuario Regional Mar del Plata"
+            "via_ingreso": "MARITIMA_FLUVIAL"
           }
         },
         {
@@ -395,15 +505,15 @@
           "dvh": "e0616cef2d8398f8b60711f655755b0fde5261a73150c6b7b0d98d21e4dbf18a",
           "campos": {
             "nombre": "Puerto de Rosario",
-            "via_ingreso": "MARITIMA_FLUVIAL",
+            "operador": "Ente Administrador Puerto Rosario (ENAPRO)",
             "provincia": "Santa Fe",
             "codigo_sim": "ADU-052-ROS",
-            "operador": "Ente Administrador Puerto Rosario (ENAPRO)"
+            "via_ingreso": "MARITIMA_FLUVIAL"
           }
         }
       ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
+      "updated_at": "2026-11-30T23:32:48.515887+00:00",
+      "updated_by": "INITIAL_SETUP"
     },
     {
       "tabla_nombre": "paises",
@@ -501,8 +611,8 @@
           }
         }
       ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
+      "updated_at": "2026-11-30T23:33:27.5948151+00:00",
+      "updated_by": "LOCAL_MIRROR"
     },
     {
       "tabla_nombre": "ncm_catalogo",
@@ -560,8 +670,8 @@
           }
         }
       ],
-      "updated_at": "2026-11-28T00:09:44.4693387+00:00",
-      "updated_by": "Admin"
+      "updated_at": "2026-11-30T23:33:27.5948151+00:00",
+      "updated_by": "LOCAL_MIRROR"
     }
   ]
 }

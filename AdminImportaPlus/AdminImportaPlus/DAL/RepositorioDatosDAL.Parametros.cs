@@ -18,6 +18,10 @@ namespace AdminImportaPlus.DAL;
 public sealed partial class RepositorioDatosDAL
 {
     public const string ClaveParametroWhatsappTrabajo = "WhatsappTrabajaConNosotros";
+    private static string _whatsappTrabajaConNosotrosCache = "+5491143218800";
+
+    public static string ObtenerWhatsappTrabajaConNosotrosEnMemoria() => _whatsappTrabajaConNosotrosCache;
+    public static void ActualizarWhatsappTrabajaConNosotrosEnMemoria(string valor) => _whatsappTrabajaConNosotrosCache = valor;
 
     /// <summary>Devuelve solo dígitos (E.164 sin '+'), o vacío si el número no es válido (8 a 15 dígitos).</summary>
     public static string NormalizarNumeroWhatsapp(string? raw)
@@ -45,14 +49,19 @@ public sealed partial class RepositorioDatosDAL
             req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
             using var res = await Http.SendAsync(req);
-            if (!res.IsSuccessStatusCode) return null;
+            if (!res.IsSuccessStatusCode) return _whatsappTrabajaConNosotrosCache;
 
             var filas = JsonSerializer.Deserialize<List<ParametroSistemaRow>>(await res.Content.ReadAsStringAsync(), JsonOpts);
-            return filas is { Count: > 0 } ? filas[0].valor : string.Empty;
+            if (filas is { Count: > 0 } && !string.IsNullOrWhiteSpace(filas[0].valor))
+            {
+                _whatsappTrabajaConNosotrosCache = filas[0].valor!;
+                return _whatsappTrabajaConNosotrosCache;
+            }
+            return _whatsappTrabajaConNosotrosCache;
         }
         catch
         {
-            return null;
+            return _whatsappTrabajaConNosotrosCache;
         }
     }
 
@@ -63,6 +72,20 @@ public sealed partial class RepositorioDatosDAL
             return (false, "Ingresá un número de WhatsApp válido en formato internacional (8 a 15 dígitos, ej: +54 9 11 4321-8800).");
 
         string valor = "+" + digits;
+        _whatsappTrabajaConNosotrosCache = valor;
+
+        try
+        {
+            if (File.Exists(LocalDbFilePath))
+            {
+                var local = JsonSerializer.Deserialize<BE.BaseDatosCompletaBE>(File.ReadAllText(LocalDbFilePath, Encoding.UTF8), JsonOpts);
+                if (local != null)
+                {
+                    GuardarEspejoLocalYSincronizarWeb(local);
+                }
+            }
+        }
+        catch { }
 
         if (Config.EstaConfiguradoEnNube)
         {

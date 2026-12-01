@@ -90,16 +90,23 @@ class SimuladorController {
     }
   }
 
-  abrirWhatsappTrabajaConNosotros() {
+  cerrarMenuHamburguesa() {
     const drop = document.getElementById('dropdown-hamburguesa');
     if (drop) drop.classList.remove('is-open');
     this.state.menuHamburguesaAbierto = false;
+  }
 
-    const primerFwd = (this.state.forwardersCatalogo || [])[0];
-    const rawWa = (primerFwd && primerFwd.whatsapp) ? primerFwd.whatsapp : '+5491143218800';
-    const digits = String(rawWa).replace(/[^0-9]/g, '') || '5491143218800';
-    const msg = encodeURIComponent(this.t('waMensajeTrabaja'));
-    window.open(`https://wa.me/${digits}?text=${msg}`, '_blank', 'noopener,noreferrer');
+  obtenerUrlWhatsappTrabajaConNosotros() {
+    const raw = this.state.whatsappTrabajaConNosotros || '+5491143218800';
+    const digits = String(raw).replace(/[^0-9]/g, '') || '5491143218800';
+    const msg = encodeURIComponent(this.t('waMensajeTrabaja') || 'Hola IMPORTA+, me contacto porque quiero trabajar con ustedes.');
+    return `https://wa.me/${digits}?text=${msg}`;
+  }
+
+  abrirWhatsappTrabajaConNosotros() {
+    this.cerrarMenuHamburguesa();
+    const url = this.obtenerUrlWhatsappTrabajaConNosotros();
+    window.open(url, '_blank');
   }
 
   /**
@@ -136,12 +143,14 @@ class SimuladorController {
       this.state.paisesCatalogo = await this.paisBLL.obtenerPaises();
       this.state.puertosCatalogo = await this.puertoBLL.obtenerPuertos();
       if (window.SupabaseClientDAL) {
-        const [fwds, desps] = await Promise.all([
+        const [fwds, desps, waTrabajo] = await Promise.all([
           window.SupabaseClientDAL.obtenerForwardersGrilla(),
-          window.SupabaseClientDAL.obtenerDespachantesGrilla()
+          window.SupabaseClientDAL.obtenerDespachantesGrilla(),
+          window.SupabaseClientDAL.obtenerWhatsappTrabajaConNosotros().catch(() => '+5491143218800')
         ]);
         this.state.forwardersCatalogo = fwds;
         this.state.despachantesCatalogo = desps;
+        this.state.whatsappTrabajaConNosotros = waTrabajo || '+5491143218800';
       }
       await this.posicionBLL.obtenerTodas();
       if (this.calculadoraBLL && this.calculadoraBLL.calculadoraDAL) {
@@ -193,7 +202,7 @@ class SimuladorController {
     const digits = String(fwd.whatsapp).replace(/[^0-9]/g, '');
     if (!digits) return;
     const msg = encodeURIComponent(this.t('waMensajeDefault'));
-    window.open(`https://wa.me/${digits}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${digits}?text=${msg}`, '_blank');
   }
 
   async copiarMailForwarder(idx) {
@@ -225,7 +234,7 @@ class SimuladorController {
     const digits = String(desp.whatsapp).replace(/[^0-9]/g, '');
     if (!digits) return;
     const msg = encodeURIComponent(this.t('waMensajeDespachante'));
-    window.open(`https://wa.me/${digits}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${digits}?text=${msg}`, '_blank');
   }
 
   async copiarMailDespachante(idx) {

@@ -656,7 +656,7 @@ ON CONFLICT (username) DO UPDATE
 SET perfil_id = EXCLUDED.perfil_id, activo = TRUE, bloqueado = FALSE;
 
 INSERT INTO public.admin_seguridad_rbac (clave, payload, updated_at)
-VALUES ('ROLES_STORE_V2', '﻿{
+VALUES ('ROLES_STORE_V2', '{
   "SchemaVersion": 2,
   "Permisos": [
     {

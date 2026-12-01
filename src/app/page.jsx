@@ -102,6 +102,9 @@ export default function ImportaPlusApp() {
 
   useEffect(() => {
     const handleClickOutside = (e) => {
+      if (e.target && e.target.closest && (e.target.closest(".apple-popover") || e.target.closest("[data-hamburger-btn]"))) {
+        return;
+      }
       if (menuHamburguesaRef.current && !menuHamburguesaRef.current.contains(e.target)) {
         setMenuHamburguesaAbierto(false);
       }
@@ -152,7 +155,7 @@ export default function ImportaPlusApp() {
   const [puertosCatalogo, setPuertosCatalogo] = useState([]);
   const [forwarders, setForwarders] = useState([]);
   const [despachantes, setDespachantes] = useState([]);
-  const [whatsappTrabajaConNosotros, setWhatsappTrabajaConNosotros] = useState("");
+  const [whatsappTrabajaConNosotros, setWhatsappTrabajaConNosotros] = useState("+5491143218800");
   const [mailCopiadoId, setMailCopiadoId] = useState(null);
   const mapInstanceRef = useRef(null);
 
@@ -421,14 +424,14 @@ export default function ImportaPlusApp() {
     // Número configurable desde AdminImportaPlus (parametros_sistema.WhatsappTrabajaConNosotros)
     const digits = limpiarNumeroWhatsapp(whatsappTrabajaConNosotros) || "5491143218800";
     const msg = encodeURIComponent(dicc.waMensajeTrabaja || "Hola IMPORTA+, me contacto porque quiero trabajar con ustedes.");
-    window.open(`https://wa.me/${digits}?text=${msg}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${digits}?text=${msg}`, "_blank");
   };
 
   const redirigirWhatsappOperador = (operador, esDespachante = false) => {
     const digits = limpiarNumeroWhatsapp(operador?.whatsapp);
     if (!digits) return;
     const msg = encodeURIComponent(esDespachante ? dicc.waMensajeDespachante : dicc.waMensajeDefault);
-    window.open(`https://wa.me/${digits}?text=${msg}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${digits}?text=${msg}`, "_blank");
   };
 
   const copiarEmailOperador = async (operador) => {
@@ -552,46 +555,55 @@ export default function ImportaPlusApp() {
   );
 
   // --- Componente Reutilizable: Menú Hamburguesa Minimalista Estilo Apple ---
-  const renderHamburgerMenu = () => (
-    <div ref={menuHamburguesaRef} className="relative print:hidden">
-      <button
-        type="button"
-        onClick={() => setMenuHamburguesaAbierto((prev) => !prev)}
-        title="Menú"
-        aria-label="Abrir menú"
-        aria-expanded={menuHamburguesaAbierto}
-        className="inline-flex items-center justify-center w-8 h-8 bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.16] text-white/90 hover:text-white rounded-[10px] backdrop-blur-md transition-all duration-200 active:scale-95 cursor-pointer select-none"
-      >
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.65" d="M4.75 7.25h14.5M4.75 12h14.5M4.75 16.75h14.5" />
-        </svg>
-      </button>
+  const renderHamburgerMenu = () => {
+    const waDigits = limpiarNumeroWhatsapp(whatsappTrabajaConNosotros) || "5491143218800";
+    const waMsg = encodeURIComponent(dicc.waMensajeTrabaja || "Hola IMPORTA+, me contacto porque quiero trabajar con ustedes.");
+    const waUrl = `https://wa.me/${waDigits}?text=${waMsg}`;
 
-      <div
-        className={`apple-popover ${menuHamburguesaAbierto ? "is-open" : ""} absolute right-0 mt-2 min-w-[194px] rounded-[14px] p-1 z-50`}
-      >
+    return (
+      <div ref={menuHamburguesaRef} className="relative print:hidden">
         <button
           type="button"
-          onClick={abrirWhatsappTrabajaConNosotros}
-          className="apple-popover-item group w-full px-2.5 py-2 rounded-[10px] text-left flex items-center justify-between gap-3 cursor-pointer select-none"
+          data-hamburger-btn="true"
+          onClick={() => setMenuHamburguesaAbierto((prev) => !prev)}
+          title="Menú"
+          aria-label="Abrir menú"
+          aria-expanded={menuHamburguesaAbierto}
+          className="inline-flex items-center justify-center w-8 h-8 bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.16] text-white/90 hover:text-white rounded-[10px] backdrop-blur-md transition-all duration-200 active:scale-95 cursor-pointer select-none"
         >
-          <span className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center justify-center w-[22px] h-[22px] rounded-[7px] bg-[#1d1d1f]/[0.05] group-hover:bg-[#25D366]/[0.13] text-[#1d1d1f]/70 group-hover:text-[#179c49] transition-colors duration-200 shrink-0">
-              <svg className="w-[13px] h-[13px] fill-current" viewBox="0 0 24 24">
-                <path d={WHATSAPP_SVG_PATH} />
-              </svg>
-            </span>
-            <span className="text-[12px] font-medium tracking-[-0.01em] text-[#1d1d1f]/90 group-hover:text-[#1d1d1f] whitespace-nowrap transition-colors">
-              {dicc.menuTrabajaConNosotros || "Trabaja con nosotros"}
-            </span>
-          </span>
-          <svg className="w-3 h-3 text-[#1d1d1f]/30 group-hover:text-[#1d1d1f]/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M7 17L17 7M9 7h8v8" />
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.65" d="M4.75 7.25h14.5M4.75 12h14.5M4.75 16.75h14.5" />
           </svg>
         </button>
+
+        <div
+          className={`apple-popover ${menuHamburguesaAbierto ? "is-open" : ""} absolute right-0 mt-2 min-w-[194px] rounded-[14px] p-1 z-50`}
+        >
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuHamburguesaAbierto(false)}
+            className="apple-popover-item group w-full px-2.5 py-2 rounded-[10px] text-left flex items-center justify-between gap-3 cursor-pointer select-none no-underline block"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <span className="inline-flex items-center justify-center w-[22px] h-[22px] rounded-[7px] bg-[#1d1d1f]/[0.05] group-hover:bg-[#25D366]/[0.13] text-[#1d1d1f]/70 group-hover:text-[#179c49] transition-colors duration-200 shrink-0">
+                <svg className="w-[13px] h-[13px] fill-current" viewBox="0 0 24 24">
+                  <path d={WHATSAPP_SVG_PATH} />
+                </svg>
+              </span>
+              <span className="text-[12px] font-medium tracking-[-0.01em] text-[#1d1d1f]/90 group-hover:text-[#1d1d1f] whitespace-nowrap transition-colors">
+                {dicc.menuTrabajaConNosotros || "Trabaja con nosotros"}
+              </span>
+            </span>
+            <svg className="w-3 h-3 text-[#1d1d1f]/30 group-hover:text-[#1d1d1f]/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   // --- Componente Reutilizable: Grilla Oficial de 4 Cuadrados (Forwarders o Despachantes) ---
   const renderDirectorioGrid = (esDespachantes) => {

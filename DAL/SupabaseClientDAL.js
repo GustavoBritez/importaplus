@@ -247,6 +247,48 @@ class SupabaseClientDAL {
 
     return this.getDefaultDespachantes();
   }
+
+  static async obtenerWhatsappTrabajaConNosotros() {
+    // 1. Si estamos bajo HTTP/Next.js, consultar endpoint en vivo
+    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch('/api/v1/puertos', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.contacto && json.contacto.whatsappTrabajaConNosotros) {
+            return String(json.contacto.whatsappTrabajaConNosotros).trim();
+          }
+        }
+      } catch {}
+    }
+
+    // 2. Consulta directa a Supabase Cloud (tabla public.parametros_sistema)
+    const cfg = this.obtenerConfigSupabasePublica();
+    if (cfg.url && cfg.anonKey) {
+      try {
+        const res = await fetch(
+          `${cfg.url}/rest/v1/parametros_sistema?select=clave,valor&clave=eq.WhatsappTrabajaConNosotros&limit=1`,
+          {
+            headers: this.construirHeadersSupabase(cfg.anonKey),
+            cache: 'no-store'
+          }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].valor) {
+            return String(rows[0].valor).trim();
+          }
+        }
+      } catch {}
+    }
+
+    // 3. Respaldo offline sincronizado por AdminImportaPlus.exe en web_sync.js
+    if (typeof window !== 'undefined' && window.__IMPORTA_ADMIN_SYNC__ && window.__IMPORTA_ADMIN_SYNC__.contacto && window.__IMPORTA_ADMIN_SYNC__.contacto.whatsappTrabajaConNosotros) {
+      return String(window.__IMPORTA_ADMIN_SYNC__.contacto.whatsappTrabajaConNosotros).trim();
+    }
+
+    return '+5491143218800';
+  }
 }
 
 if (typeof window !== 'undefined') {
