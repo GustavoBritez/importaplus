@@ -69,7 +69,6 @@ partial class FrmLogin
         this.txtUsuario.Name = "txtUsuario";
         this.txtUsuario.Size = new System.Drawing.Size(292, 26);
         this.txtUsuario.TabIndex = 1;
-        this.txtUsuario.Text = "Admin";
         // 
         // lblPassword
         // 
@@ -93,7 +92,6 @@ partial class FrmLogin
         this.txtPassword.Name = "txtPassword";
         this.txtPassword.Size = new System.Drawing.Size(292, 26);
         this.txtPassword.TabIndex = 3;
-        this.txtPassword.UseSystemPasswordChar = true;
         // 
         // btnIngresar
         // 
@@ -120,7 +118,7 @@ partial class FrmLogin
         this.MaximizeBox = false;
         this.Name = "FrmLogin";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "Acceso Administrador";
+        this.Text = "IMPORTA+ 0.1";
         this.pnlCardLogin.ResumeLayout(false);
         this.pnlCardLogin.PerformLayout();
         this.ResumeLayout(false);

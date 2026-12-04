@@ -7,10 +7,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>favicon.ico</ApplicationIcon>
-    <AssemblyName>Importa+ 0.1</AssemblyName>
+    <AssemblyName>IMPORTA+ 0.1</AssemblyName>
     <RootNamespace>InstaladorImportaPlus</RootNamespace>
-    <AssemblyTitle>Importa+ 0.1</AssemblyTitle>
-    <Product>Importa+ 0.1</Product>
+    <AssemblyTitle>IMPORTA+ 0.1</AssemblyTitle>
+    <Product>IMPORTA+ 0.1</Product>
     <Company>Importa+</Company>
     <Version>0.1.0</Version>
     <FileVersion>0.1.0.0</FileVersion>

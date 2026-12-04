@@ -12,7 +12,7 @@ $payloadZip = Join-Path $installerDir "Payload\payload.zip"
 
 $stagingDir = Join-Path $installerDir "obj\staging_payload"
 $adminPubDir = Join-Path $installerDir "obj\publish_admin"
-$outputDir = Join-Path $root "Entrega"
+$outputDir = Join-Path $root "Entregable"
 
 Write-Host "[1/4] Sincronizando recursos (favicon.ico e icon.png)..." -ForegroundColor Cyan
 Copy-Item -Path $faviconSrc -Destination (Join-Path $root "AdminImportaPlus\AdminImportaPlus\favicon.ico") -Force
@@ -69,7 +69,7 @@ if ($LASTEXITCODE -ne 0) { throw "Error al publicar InstaladorImportaPlus." }
 # Limpiar cualquier archivo auxiliar para dejar estrictamente un unico .exe entregable
 Get-ChildItem -Path $outputDir -File | Where-Object { $_.Extension -ne ".exe" } | Remove-Item -Force
 
-$finalExe = Join-Path $outputDir "Importa+ 0.1.exe"
+$finalExe = Join-Path $outputDir "IMPORTA+ 0.1.exe"
 if (-not (Test-Path $finalExe)) {
     throw "No se encontro el ejecutable final en $finalExe"
 }

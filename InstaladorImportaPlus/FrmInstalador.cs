@@ -53,7 +53,7 @@ public sealed class FrmInstalador : Form
 
         _lblTitulo.Text = GestorInstalacion.NombreApp;
         _lblTitulo.Font = new Font("Segoe UI Semibold", 15.5F, FontStyle.Regular);
-        _lblTitulo.ForeColor = TemaImportaPlus.TextDark;
+        _lblTitulo.ForeColor = TemaImportaPlus.BrandPrimary;
         _lblTitulo.BackColor = TemaImportaPlus.CardWhite;
         _lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
         _lblTitulo.Location = new Point(16, 104);

@@ -31,6 +31,7 @@ InstaladorImportaPlus/**/bin/
 InstaladorImportaPlus/**/obj/
 InstaladorImportaPlus/Payload/
 Entrega/
+Entregable/
 
 # Debug logs
 npm-debug.log*

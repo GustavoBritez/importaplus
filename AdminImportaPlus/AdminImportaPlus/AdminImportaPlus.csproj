@@ -7,8 +7,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>favicon.ico</ApplicationIcon>
-    <AssemblyTitle>Importa+ 0.1</AssemblyTitle>
-    <Product>Importa+ 0.1</Product>
+    <AssemblyTitle>IMPORTA+ 0.1</AssemblyTitle>
+    <Product>IMPORTA+ 0.1</Product>
     <Version>0.1.0</Version>
   </PropertyGroup>
 

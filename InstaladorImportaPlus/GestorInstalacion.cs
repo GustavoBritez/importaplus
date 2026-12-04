@@ -15,7 +15,7 @@ namespace InstaladorImportaPlus;
 
 public static class GestorInstalacion
 {
-    public const string NombreApp = "Importa+ 0.1";
+    public const string NombreApp = "IMPORTA+ 0.1";
     public const string VersionApp = "0.1";
     public const string NombreEjecutable = "AdminImportaPlus.exe";
     private const string RecursoPayload = "InstaladorImportaPlus.payload.zip";
