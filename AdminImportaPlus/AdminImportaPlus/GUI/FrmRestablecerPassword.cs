@@ -10,6 +10,7 @@ public partial class FrmRestablecerPassword : Form
     public FrmRestablecerPassword()
     {
         InitializeComponent();
+        TemaImportaPlus.AplicarIconoApp(this);
     }
 
     public FrmRestablecerPassword(AdminGestorBLL gestor, string usuarioInicial = "Admin") : this()

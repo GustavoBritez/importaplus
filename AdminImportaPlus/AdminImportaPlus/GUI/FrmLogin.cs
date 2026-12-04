@@ -11,6 +11,8 @@ public partial class FrmLogin : Form
     public FrmLogin()
     {
         InitializeComponent();
+        TemaImportaPlus.AplicarIconoApp(this);
+        Text = "Importa+ 0.1";
         _gestor = new AdminGestorBLL();
         btnIngresar.Click += async (_, _) => await EjecutarLoginAsync();
     }

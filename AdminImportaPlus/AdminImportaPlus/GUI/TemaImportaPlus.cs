@@ -1,4 +1,6 @@
 using System.Drawing;
+using System.IO;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace AdminImportaPlus.GUI;
@@ -8,6 +10,65 @@ namespace AdminImportaPlus.GUI;
 /// </summary>
 public static class TemaImportaPlus
 {
+    private static Icon? _iconoCache;
+
+    public static Icon? ObtenerIconoApp()
+    {
+        if (_iconoCache != null) return (Icon)_iconoCache.Clone();
+        try
+        {
+            using Stream? stream = Assembly.GetExecutingAssembly()
+                .GetManifestResourceStream("AdminImportaPlus.favicon.ico");
+            if (stream != null)
+            {
+                _iconoCache = new Icon(stream);
+                return (Icon)_iconoCache.Clone();
+            }
+        }
+        catch
+        {
+            // Fallback al ícono del ejecutable o archivo local
+        }
+
+        try
+        {
+            string localIco = Path.Combine(AppContext.BaseDirectory, "favicon.ico");
+            if (File.Exists(localIco))
+            {
+                _iconoCache = new Icon(localIco);
+                return (Icon)_iconoCache.Clone();
+            }
+
+            Icon? exeIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            if (exeIcon != null)
+            {
+                _iconoCache = exeIcon;
+                return (Icon)_iconoCache.Clone();
+            }
+        }
+        catch
+        {
+            // Ignorar si no está disponible en modo diseño
+        }
+
+        return null;
+    }
+
+    public static void AplicarIconoApp(Form form)
+    {
+        try
+        {
+            Icon? icono = ObtenerIconoApp();
+            if (icono != null)
+            {
+                form.Icon = icono;
+            }
+        }
+        catch
+        {
+            // No bloquear la apertura del formulario
+        }
+    }
     public static readonly Color HeaderBurgundy = Color.FromArgb(46, 5, 16);        // #2E0510 (Sidebar profundo elegante)
     public static readonly Color BrandPrimary = Color.FromArgb(83, 6, 24);         // #530618 (Vinotinto oficial Web)
     public static readonly Color BrandHover = Color.FromArgb(115, 16, 40);         // #731028 (Hover luminoso)

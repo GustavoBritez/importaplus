@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
+    <AssemblyName>Importa+ 0.1</AssemblyName>
+    <RootNamespace>InstaladorImportaPlus</RootNamespace>
+    <AssemblyTitle>Importa+ 0.1</AssemblyTitle>
+    <Product>Importa+ 0.1</Product>
+    <Company>Importa+</Company>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="favicon.ico" LogicalName="InstaladorImportaPlus.favicon.ico" />
+    <EmbeddedResource Include="icon.png" LogicalName="InstaladorImportaPlus.icon.png" />
+    <EmbeddedResource Include="Payload\payload.zip" LogicalName="InstaladorImportaPlus.payload.zip" Condition="Exists('Payload\payload.zip')" />
+  </ItemGroup>
+
+</Project>

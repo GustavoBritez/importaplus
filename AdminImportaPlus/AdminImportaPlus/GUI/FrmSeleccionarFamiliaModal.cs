@@ -40,6 +40,7 @@ public sealed class FrmSeleccionarFamiliaModal : Form
         BackColor = TemaImportaPlus.SurfaceBg;
         ClientSize = new Size(460, 295);
         Font = TemaImportaPlus.FontNormal;
+        TemaImportaPlus.AplicarIconoApp(this);
 
         var pnlHeader = new Panel
         {

@@ -72,6 +72,7 @@ public sealed class FrmCrearPermisoModal : Form
         BackColor = TemaImportaPlus.SurfaceBg;
         ClientSize = new Size(460, 365);
         Font = TemaImportaPlus.FontNormal;
+        TemaImportaPlus.AplicarIconoApp(this);
 
         _pnlHeader.Dock = DockStyle.Top;
         _pnlHeader.Height = 68;

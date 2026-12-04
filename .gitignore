@@ -27,6 +27,10 @@ AdminImportaPlus/Data/appsettings.supabase.json
 *.user
 AdminImportaPlus/**/bin/
 AdminImportaPlus/**/obj/
+InstaladorImportaPlus/**/bin/
+InstaladorImportaPlus/**/obj/
+InstaladorImportaPlus/Payload/
+Entrega/
 
 # Debug logs
 npm-debug.log*

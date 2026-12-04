@@ -14,6 +14,7 @@ public partial class FrmAlertaDigitoVerificador : Form
     public FrmAlertaDigitoVerificador()
     {
         InitializeComponent();
+        TemaImportaPlus.AplicarIconoApp(this);
     }
 
     public FrmAlertaDigitoVerificador(AdminGestorBLL gestor, ResultadoVerificacionDV resultadoDV) : this()

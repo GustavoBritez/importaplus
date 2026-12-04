@@ -96,6 +96,7 @@ public partial class FrmPanelAdmin : Form
 
     private void ConfigurarEstilosYEventos()
     {
+        TemaImportaPlus.AplicarIconoApp(this);
         TemaImportaPlus.EstilizarGrilla(dgvForwarders);
         TemaImportaPlus.EstilizarGrilla(dgvDespachantes);
         TemaImportaPlus.EstilizarGrilla(dgvPuertos);
