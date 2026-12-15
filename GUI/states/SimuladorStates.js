@@ -236,13 +236,26 @@ class HeroState extends VistaState {
             ${ctrl.escapeHtml(ctrl.t('heroSubtitle'))}
           </p>
 
-          <button
-            id="btn-acceder-calculadora"
-            onclick="window.app.setView('form')"
-            class="bg-white text-[#420213] font-bold text-xs md:text-sm uppercase tracking-widest px-8 md:px-10 py-3.5 rounded-sm hover:bg-white/90 transition-all duration-200 shadow-xl hover:scale-[1.02] active:scale-100"
-          >
-            ${ctrl.escapeHtml(ctrl.t('btnCalcular'))}
-          </button>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button
+              id="btn-acceder-calculadora"
+              onclick="window.app.setView('form')"
+              class="bg-white text-[#420213] font-bold text-xs md:text-sm uppercase tracking-widest px-8 md:px-10 py-3.5 rounded-sm hover:bg-white/90 transition-all duration-200 shadow-xl hover:scale-[1.02] active:scale-100"
+            >
+              ${ctrl.escapeHtml(ctrl.t('btnCalcular'))}
+            </button>
+
+            <a
+              id="btn-download-pwa"
+              href="${typeof window !== 'undefined' && window.location.protocol === 'file:' ? 'https://importaplus.vercel.app/admin?install=1' : '/admin?install=1'}"
+              class="inline-flex items-center justify-center gap-2 border border-white/60 bg-white/10 text-white font-bold text-xs md:text-sm uppercase tracking-widest px-7 md:px-9 py-3.5 rounded-sm hover:bg-white/20 hover:border-white transition-all duration-200 shadow-lg hover:scale-[1.02] active:scale-100 backdrop-blur-sm"
+            >
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Download PWA</span>
+            </a>
+          </div>
         </div>
 
         <div class="py-2 shrink-0"></div>
