@@ -10,6 +10,8 @@ const ContentSecurityPolicy = [
   "connect-src 'self' https://dolarapi.com https://*.supabase.co https://unpkg.com https://challenges.cloudflare.com",
   "frame-src https://challenges.cloudflare.com",
   "object-src 'none'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'"
@@ -37,6 +39,26 @@ const nextConfig = {
     {
       source: '/:path*',
       headers: securityHeaders
+    },
+    {
+      source: '/admin-sw.js',
+      headers: [
+        { key: 'Service-Worker-Allowed', value: '/admin' },
+        { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }
+      ]
+    },
+    {
+      source: '/admin-manifest.webmanifest',
+      headers: [
+        { key: 'Content-Type', value: 'application/manifest+json; charset=utf-8' },
+        { key: 'Cache-Control', value: 'public, max-age=3600' }
+      ]
+    },
+    {
+      source: '/admin/:path*',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
+      ]
     },
     {
       source: '/api/:path*',
