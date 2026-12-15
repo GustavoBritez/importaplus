@@ -23,18 +23,29 @@ export default function PwaInstallControl({ variant = 'header' }) {
   const [isInstalled, setIsInstalled] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [installing, setInstalling] = useState(false);
+  const [highlightInstall, setHighlightInstall] = useState(false);
   const [platform, setPlatform] = useState({ os: 'Desktop', isSafari: false, isIos: false, isMac: false });
 
   useEffect(() => {
-    setPlatform(detectPlatform());
+    const detected = detectPlatform();
+    setPlatform(detected);
 
     const checkStandalone = () => {
       const standalone =
         window.matchMedia?.('(display-mode: standalone)')?.matches ||
         window.navigator?.standalone === true;
       setIsInstalled(Boolean(standalone));
+      return Boolean(standalone);
     };
-    checkStandalone();
+    const alreadyInstalled = checkStandalone();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('install') === '1' && !alreadyInstalled) {
+      setHighlightInstall(true);
+      if (detected.isSafari || detected.isIos) {
+        setShowGuide(true);
+      }
+    }
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker
@@ -92,7 +103,11 @@ export default function PwaInstallControl({ variant = 'header' }) {
           type="button"
           onClick={handleInstallClick}
           disabled={installing}
-          className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#F0D4DA] bg-[#FFF8F9] px-4 py-2.5 text-sm font-semibold text-[#530618] transition hover:bg-[#FFECEF] active:scale-[0.99]"
+          className={`w-full flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition active:scale-[0.99] ${
+            highlightInstall
+              ? 'border-[#530618] bg-[#530618] text-white shadow-md hover:bg-[#731028] ring-4 ring-[#530618]/20'
+              : 'border-[#F0D4DA] bg-[#FFF8F9] text-[#530618] hover:bg-[#FFECEF]'
+          }`}
         >
           <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />

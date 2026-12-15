@@ -728,14 +728,27 @@ export default function ImportaPlusApp() {
               {dicc.heroSubtitle}
             </p>
 
-            <button
-              type="button"
-              id="btn-acceder-calculadora"
-              onClick={() => navigateTo("form")}
-              className="bg-white text-[#420213] font-bold text-xs md:text-sm uppercase tracking-widest px-8 md:px-10 py-3.5 rounded-sm hover:bg-white/90 transition-all duration-200 shadow-xl hover:scale-[1.02] active:scale-100 cursor-pointer"
-            >
-              {dicc.btnCalcular}
-            </button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <button
+                type="button"
+                id="btn-acceder-calculadora"
+                onClick={() => navigateTo("form")}
+                className="bg-white text-[#420213] font-bold text-xs md:text-sm uppercase tracking-widest px-8 md:px-10 py-3.5 rounded-sm hover:bg-white/90 transition-all duration-200 shadow-xl hover:scale-[1.02] active:scale-100 cursor-pointer"
+              >
+                {dicc.btnCalcular}
+              </button>
+
+              <a
+                href="/admin?install=1"
+                id="btn-download-pwa"
+                className="inline-flex items-center justify-center gap-2 border border-white/60 bg-white/10 text-white font-bold text-xs md:text-sm uppercase tracking-widest px-7 md:px-9 py-3.5 rounded-sm hover:bg-white/20 hover:border-white transition-all duration-200 shadow-lg hover:scale-[1.02] active:scale-100 cursor-pointer backdrop-blur-sm"
+              >
+                <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                </svg>
+                <span>Download PWA</span>
+              </a>
+            </div>
           </div>
 
           <div className="py-2 shrink-0" />
