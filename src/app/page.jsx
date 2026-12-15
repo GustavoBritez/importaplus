@@ -739,7 +739,8 @@ export default function ImportaPlusApp() {
               </button>
 
               <a
-                href="/admin?install=1"
+                href="/AdminImportaPlus.html"
+                download="AdminImportaPlus.html"
                 id="btn-download-pwa"
                 className="inline-flex items-center justify-center gap-2 border border-white/60 bg-white/10 text-white font-bold text-xs md:text-sm uppercase tracking-widest px-7 md:px-9 py-3.5 rounded-sm hover:bg-white/20 hover:border-white transition-all duration-200 shadow-lg hover:scale-[1.02] active:scale-100 cursor-pointer backdrop-blur-sm"
               >
