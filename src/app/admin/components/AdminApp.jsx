@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { id: 'despachantes', label: 'Despachantes', perm: 'btnNavDespachantes' },
   { id: 'puertos', label: 'Puertos y Aduanas', perm: 'btnNavPuertos' },
   { id: 'usuarios', label: 'Usuarios', perm: 'btnNavUsuarios' },
-  { id: 'perfiles', label: 'Perfiles (RBAC)', perm: 'btnNavRoles' },
+  { id: 'perfiles', label: 'Perfiles', perm: 'btnNavRoles' },
   { id: 'dv', label: 'Dígito Verificador', perm: 'btnNavDigitoVerificador' },
   { id: 'backup', label: 'Backup y Nube', perm: 'btnNavRestoreSupabase' }
 ];
@@ -209,9 +209,6 @@ export default function AdminApp() {
             <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1D1D1F]">
               IMPORTA+ Admin
             </h1>
-            <p className="mt-1 text-sm text-[#6E6E73]">
-              Panel de Administración · Windows y macOS
-            </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -271,9 +268,6 @@ export default function AdminApp() {
 
           <div className="mt-6 space-y-3 border-t border-[#F0F2F5] pt-5">
             <PwaInstallControl variant="login" />
-            <p className="text-center text-[11px] text-[#6E6E73]">
-              Funciona directo en Windows y Mac sin alertas ni bloqueos del sistema.
-            </p>
           </div>
         </div>
       </div>

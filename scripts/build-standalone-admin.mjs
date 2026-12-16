@@ -18,7 +18,7 @@ const standaloneHtml = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMPORTA+ Admin · Windows &amp; macOS</title>
+  <title>IMPORTA+ Admin</title>
   <link rel="icon" type="image/png" href="${iconDataUri}" />
   <link rel="apple-touch-icon" href="${iconDataUri}" />
   <style>
@@ -901,6 +901,14 @@ const standaloneHtml = `<!DOCTYPE html>
         const f = S.rbac.Familias.find(x => x.Id === S.selFamId); if (!f) return;
         f.HijosIds = f.HijosIds.filter(x => x !== hid); await syncAll('Componente quitado.');
       },
+      // UI State Helpers (evita depender de S/render en scope global)
+      setRbacTab(tab) { S.rbacTab = tab; render(); },
+      selectPerfil(id) { S.selPerfilId = id; render(); },
+      selectFam(id) { S.selFamId = id; render(); },
+      openOwnPass() { S.modal = 'ownPass'; render(); },
+      closeModal() { S.modal = null; render(); },
+      toggleMobileMenu() { S.mobileOpen = !S.mobileOpen; render(); },
+      dismissToast() { S.toast = null; render(); },
       // DV & Backup & WhatsApp
       async recalcDV() { S.modal = null; await syncAll('Dígitos Verificadores recalculados.'); },
       async saveWa(ev) {
@@ -1130,11 +1138,11 @@ const standaloneHtml = `<!DOCTYPE html>
       const af = S.rbac.Familias.find(f => f.Id === S.selFamId) || S.rbac.Familias[0];
       return \`
         <div class="page-head">
-          <div><h2>Perfiles y Permisos (RBAC Composite)</h2><p>Control granular por botón agrupado en Familias y Perfiles.</p></div>
+          <div><h2>Perfiles y Permisos</h2><p>Control granular por botón agrupado en Familias y Perfiles.</p></div>
           <div class="tabs">
-            <button class="tab-btn \${S.rbacTab==='perfiles'?'active':''}" onclick="S.rbacTab='perfiles';render()">Perfiles (\${S.rbac.Perfiles.length})</button>
-            <button class="tab-btn \${S.rbacTab==='familias'?'active':''}" onclick="S.rbacTab='familias';render()">Familias (\${S.rbac.Familias.length})</button>
-            <button class="tab-btn \${S.rbacTab==='botones'?'active':''}" onclick="S.rbacTab='botones';render()">Botones (\${S.rbac.Permisos.length})</button>
+            <button class="tab-btn \${S.rbacTab==='perfiles'?'active':''}" onclick="A.setRbacTab('perfiles')">Perfiles (\${S.rbac.Perfiles.length})</button>
+            <button class="tab-btn \${S.rbacTab==='familias'?'active':''}" onclick="A.setRbacTab('familias')">Familias (\${S.rbac.Familias.length})</button>
+            <button class="tab-btn \${S.rbacTab==='botones'?'active':''}" onclick="A.setRbacTab('botones')">Botones (\${S.rbac.Permisos.length})</button>
           </div>
         </div>
         \${S.rbacTab==='perfiles' ? \`
@@ -1143,7 +1151,7 @@ const standaloneHtml = `<!DOCTYPE html>
               <h3>Perfiles</h3>
               <div class="list-box" style="margin-bottom:14px">
                 \${S.rbac.Perfiles.map(p => \`
-                  <div class="list-item \${ap?.Id===p.Id?'selected':''}" onclick="S.selPerfilId='\${p.Id}';render()">
+                  <div class="list-item \${ap?.Id===p.Id?'selected':''}" onclick="A.selectPerfil('\${p.Id}')">
                     <div style="flex:1"><strong>\${esc(p.Nombre)}</strong><div style="font-size:12px;color:var(--muted)">\${esc(p.Descripcion||'Sin descripción')}</div></div>
                     \${p.Nombre.toLowerCase()!=='administrador' ? \`<button class="btn btn-danger btn-sm" onclick="event.stopPropagation();A.rbacDelPerfil('\${p.Id}')">Borrar</button>\` : ''}
                   </div>\`).join('')}
@@ -1177,7 +1185,7 @@ const standaloneHtml = `<!DOCTYPE html>
               <h3>Familias</h3>
               <div class="list-box" style="margin-bottom:14px">
                 \${S.rbac.Familias.map(f => \`
-                  <div class="list-item \${af?.Id===f.Id?'selected':''}" onclick="S.selFamId='\${f.Id}';render()">
+                  <div class="list-item \${af?.Id===f.Id?'selected':''}" onclick="A.selectFam('\${f.Id}')">
                     <div style="flex:1"><strong>\${esc(f.Nombre)}</strong><div style="font-size:11px;color:var(--muted)">\${(f.HijosIds||[]).length} hijos</div></div>
                     <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();A.rbacDelFam('\${f.Id}')">Borrar</button>
                   </div>\`).join('')}
@@ -1271,7 +1279,6 @@ const standaloneHtml = `<!DOCTYPE html>
               <div class="login-head">
                 <img src="\${ICON_DATA_URI}" alt="IMPORTA+" />
                 <h1>IMPORTA+ Admin</h1>
-                <p>Aplicación oficial para Windows y macOS</p>
               </div>
               <form onsubmit="A.login(event)">
                 <div class="field"><label>Usuario</label><input id="in-user" class="input" required autocomplete="username" placeholder="Ingresá tu usuario" /></div>
@@ -1279,9 +1286,6 @@ const standaloneHtml = `<!DOCTYPE html>
                 \${S.loginErr ? \`<div class="alert-box alert-err" style="margin-bottom:14px;padding:10px 12px">\${esc(S.loginErr)}</div>\` : ''}
                 <button type="submit" class="btn btn-primary btn-full" style="padding:12px" \${S.busy?'disabled':''}>\${S.busy ? 'Conectando...' : 'Ingresar al Panel'}</button>
               </form>
-              <p style="text-align:center;font-size:11.5px;color:var(--muted);margin:18px 0 0">
-                Conectado directo a Supabase Cloud · Sin bloqueos en Windows 11 ni Mac
-              </p>
             </div>
           </div>\`;
         return;
@@ -1292,7 +1296,7 @@ const standaloneHtml = `<!DOCTYPE html>
         ['despachantes','Despachantes','btnNavDespachantes'],
         ['puertos','Puertos y Aduanas','btnNavPuertos'],
         ['usuarios','Usuarios','btnNavUsuarios'],
-        ['perfiles','Perfiles (RBAC)','btnNavRoles'],
+        ['perfiles','Perfiles','btnNavRoles'],
         ['dv','Dígito Verificador','btnNavDigitoVerificador'],
         ['backup','Backup y Nube','btnNavRestoreSupabase']
       ].filter(x => hasPerm(x[2]));
@@ -1313,29 +1317,29 @@ const standaloneHtml = `<!DOCTYPE html>
           <h3 style="margin:0 0 8px;color:var(--red)">⚠ Alerta de Integridad (DVH / DVV)</h3>
           <div class="alert-box alert-err" style="max-height:220px;overflow:auto;margin-bottom:16px">\${esc(S.dv.texto)}</div>
           <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-            <button class="btn btn-secondary" onclick="S.modal=null;A.nav('backup')">Ir a RestoreBackup</button>
+            <button class="btn btn-secondary" onclick="A.closeModal();A.nav('backup')">Ir a RestoreBackup</button>
             <button class="btn btn-primary" onclick="A.recalcDV()">Recalcular DV ahora</button>
-            <button class="btn btn-secondary" onclick="S.modal=null;render()">Cerrar</button>
+            <button class="btn btn-secondary" onclick="A.closeModal()">Cerrar</button>
           </div>
         </div></div>\`;
       } else if (S.modal === 'ownPass') {
-        modalHtml = \`<div class="modal-bg" onclick="S.modal=null;render()"><form class="modal-card" onclick="event.stopPropagation()" onsubmit="A.submitOwnPass(event)">
+        modalHtml = \`<div class="modal-bg" onclick="A.closeModal()"><form class="modal-card" onclick="event.stopPropagation()" onsubmit="A.submitOwnPass(event)">
           <h3 style="margin:0 0 14px">Cambiar mi Contraseña</h3>
           <div class="field"><input id="op-cur" type="password" class="input" required placeholder="Contraseña actual" /></div>
           <div class="field"><input id="op-new" type="password" class="input" required minlength="4" placeholder="Nueva contraseña" /></div>
           <div class="field"><input id="op-cnf" type="password" class="input" required minlength="4" placeholder="Confirmar nueva contraseña" /></div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" class="btn btn-secondary" onclick="S.modal=null;render()">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="A.closeModal()">Cancelar</button>
             <button type="submit" class="btn btn-primary">Actualizar</button>
           </div>
         </form></div>\`;
       } else if (S.modal?.type === 'resetPass') {
-        modalHtml = \`<div class="modal-bg" onclick="S.modal=null;render()"><form class="modal-card" onclick="event.stopPropagation()" onsubmit="A.submitResetPass(event)">
+        modalHtml = \`<div class="modal-bg" onclick="A.closeModal()"><form class="modal-card" onclick="event.stopPropagation()" onsubmit="A.submitResetPass(event)">
           <h3 style="margin:0 0 6px">Cambiar Clave de \${esc(S.modal.user.username)}</h3>
           <p style="margin:0 0 12px;font-size:12px;color:var(--muted)">También desbloquea la cuenta automáticamente.</p>
           <div class="field"><input id="m-newpass" type="password" class="input" required minlength="4" placeholder="Nueva contraseña" /></div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" class="btn btn-secondary" onclick="S.modal=null;render()">Cancelar</button>
+            <button type="button" class="btn btn-secondary" onclick="A.closeModal()">Cancelar</button>
             <button type="submit" class="btn btn-primary">Guardar Clave</button>
           </div>
         </form></div>\`;
@@ -1353,20 +1357,20 @@ const standaloneHtml = `<!DOCTYPE html>
             </nav>
             <div class="sb-foot">
               <div class="sb-user"><strong>\${esc(S.user.nombre)} \${esc(S.user.apellido)}</strong><span>@\${esc(S.user.username)}</span></div>
-              \${hasPerm('btnCambiarPassword') ? '<button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff" onclick="S.modal=\\'ownPass\\';render()">Cambiar contraseña</button>' : ''}
+              \${hasPerm('btnCambiarPassword') ? '<button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff" onclick="A.openOwnPass()">Cambiar contraseña</button>' : ''}
               <button class="btn btn-sm" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85)" onclick="A.logout()">Cerrar sesión</button>
             </div>
           </aside>
           <div class="main-col">
             <header class="topbar">
               <div style="display:flex;align-items:center;gap:10px">
-                <button class="btn btn-secondary btn-sm menu-toggle" onclick="S.mobileOpen=!S.mobileOpen;render()">☰ Menú</button>
+                <button class="btn btn-secondary btn-sm menu-toggle" onclick="A.toggleMobileMenu()">☰ Menú</button>
                 <span class="pill pill-green"><span class="dot" style="background:#10B981"></span>Supabase Cloud</span>
                 \${S.dv.salto ? '<button class="pill pill-red" style="border:none;cursor:pointer" onclick="A.nav(\\'dv\\')">⚠ Revisar DV</button>' : ''}
               </div>
               <button class="btn btn-secondary btn-sm" onclick="A.refresh()" \${S.busy?'disabled':''}>\${S.busy?'Sincronizando...':'Actualizar'}</button>
             </header>
-            \${S.toast ? \`<div class="toast \${S.toast.type==='ok'?'toast-ok':'toast-err'}"><span>\${esc(S.toast.text)}</span><button style="background:none;border:none;cursor:pointer;font-weight:700" onclick="S.toast=null;render()">✕</button></div>\` : ''}
+            \${S.toast ? \`<div class="toast \${S.toast.type==='ok'?'toast-ok':'toast-err'}"><span>\${esc(S.toast.text)}</span><button style="background:none;border:none;cursor:pointer;font-weight:700" onclick="A.dismissToast()">✕</button></div>\` : ''}
             <main class="content">\${body}</main>
           </div>
         </div>\${modalHtml}\`;

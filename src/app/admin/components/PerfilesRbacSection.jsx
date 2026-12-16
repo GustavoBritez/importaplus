@@ -32,7 +32,7 @@ export default function PerfilesRbacSection({ rbacStore, busy, onAction }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-[#1D1D1F]">Gestión de Perfiles (RBAC Composite)</h2>
+          <h2 className="text-xl font-bold tracking-tight text-[#1D1D1F]">Gestión de Perfiles</h2>
           <p className="text-sm text-[#6E6E73]">
             Cada permiso controla un botón real del sistema. Agrupá botones en Familias y asignalos a Perfiles sin duplicados.
           </p>
