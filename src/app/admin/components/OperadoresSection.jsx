@@ -86,9 +86,6 @@ export default function OperadoresSection({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-[#1D1D1F]">{titulo}</h2>
-          <p className="text-sm text-[#6E6E73]">
-            Catálogo sincronizado en tiempo real con la web oficial de IMPORTA+.
-          </p>
         </div>
         {canNew && (
           <button

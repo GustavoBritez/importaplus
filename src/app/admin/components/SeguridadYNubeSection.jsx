@@ -67,10 +67,7 @@ export default function SeguridadYNubeSection({
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-[#1D1D1F]">Dígito Verificador (DVH / DVV)</h2>
-            <p className="text-sm text-[#6E6E73]">
-              Auditoría criptográfica SHA-256 sobre registros horizontales y verticales en Supabase PostgreSQL.
-            </p>
+            <h2 className="text-xl font-bold tracking-tight text-[#1D1D1F]">Dígito Verificador</h2>
           </div>
           <div className="flex flex-wrap gap-2">
             {(hasPerm('btnVerificarDv') || esAdmin) && (
@@ -90,7 +87,7 @@ export default function SeguridadYNubeSection({
                 onClick={() => onAction('dv_recalculate', {})}
                 className="rounded-xl bg-[#530618] px-4 py-2 text-sm font-semibold text-white hover:bg-[#731028]"
               >
-                Recalcular DVH / DVV
+                Recalcular DV
               </button>
             )}
           </div>

@@ -974,7 +974,7 @@ const standaloneHtml = `<!DOCTYPE html>
       const canDel = hasPerm(isF ? 'btnEliminarFwd' : 'btnEliminarDesp');
       return \`
         <div class="page-head">
-          <div><h2>\${tit}</h2><p>Sincronizado en tiempo real con Supabase Cloud y la web oficial.</p></div>
+          <div><h2>\${tit}</h2></div>
           <button class="btn btn-primary" onclick="A.newOp('\${kind}')">+ Nuevo \${sing}</button>
         </div>
         <div class="grid-2">
@@ -1086,7 +1086,7 @@ const standaloneHtml = `<!DOCTYPE html>
       const uf = S.userForm;
       return \`
         <div class="page-head">
-          <div><h2>Gestión de Usuarios</h2><p>Cuentas con encriptación BCrypt, perfiles y desbloqueo.</p></div>
+          <div><h2>Gestión de Usuarios</h2></div>
           <button class="btn btn-primary" onclick="A.newUser()">+ Nuevo Usuario</button>
         </div>
         \${S.genPass ? \`<div class="alert-box alert-ok" style="margin-bottom:14px"><strong>Contraseña inicial generada:</strong> <code>\${esc(S.genPass)}</code></div>\` : ''}
@@ -1223,10 +1223,10 @@ const standaloneHtml = `<!DOCTYPE html>
     function renderDV() {
       return \`
         <div class="page-head">
-          <div><h2>Dígito Verificador (DVH / DVV)</h2><p>Control criptográfico SHA-256 sobre Supabase PostgreSQL.</p></div>
+          <div><h2>Dígito Verificador</h2></div>
           <div style="display:flex;gap:8px">
             <button class="btn btn-secondary" onclick="A.refresh()">Verificar Integridad</button>
-            <button class="btn btn-primary" onclick="A.recalcDV()" \${S.busy?'disabled':''}>Recalcular DVH / DVV</button>
+            <button class="btn btn-primary" onclick="A.recalcDV()" \${S.busy?'disabled':''}>Recalcular DV</button>
           </div>
         </div>
         <div class="alert-box \${S.dv.salto?'alert-err':'alert-ok'}" style="margin-bottom:16px">\${esc(S.dv.texto)}</div>
@@ -1314,7 +1314,7 @@ const standaloneHtml = `<!DOCTYPE html>
       let modalHtml = '';
       if (S.modal === 'dv') {
         modalHtml = \`<div class="modal-bg"><div class="modal-card">
-          <h3 style="margin:0 0 8px;color:var(--red)">⚠ Alerta de Integridad (DVH / DVV)</h3>
+          <h3 style="margin:0 0 8px;color:var(--red)">⚠ Alerta de Integridad</h3>
           <div class="alert-box alert-err" style="max-height:220px;overflow:auto;margin-bottom:16px">\${esc(S.dv.texto)}</div>
           <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
             <button class="btn btn-secondary" onclick="A.closeModal();A.nav('backup')">Ir a RestoreBackup</button>

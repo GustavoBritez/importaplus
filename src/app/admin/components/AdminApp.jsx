@@ -496,7 +496,7 @@ export default function AdminApp() {
       {showDvModal && dv?.saltoDetectado && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl border border-red-200 bg-white p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-red-700">⚠ Alerta de Integridad (DVH / DVV)</h3>
+            <h3 className="text-lg font-bold text-red-700">⚠ Alerta de Integridad</h3>
             <p className="mt-1 text-sm text-[#6E6E73]">
               Se detectaron diferencias respecto a los Dígitos Verificadores guardados:
             </p>
